@@ -31,7 +31,7 @@
       min-height: 100vh;
     }
 
-    /* شاشة التحميل لمدة 15 ثانية */
+    /* شاشة التحميل لمدة 30 ثانية */
     .loader-screen {
       position: fixed;
       inset: 0;
@@ -108,6 +108,23 @@
       font-size: 12px;
       font-weight: bold;
       color: #fde68a;
+      margin-bottom: 14px;
+    }
+
+    .loader-audio-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(135deg, rgba(192, 38, 211, 0.35) 0%, rgba(126, 34, 206, 0.45) 100%);
+      color: #fde68a;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .loader-audio-btn:active {
+      filter: brightness(1.15);
     }
 
     /* المحتوى الرئيسي مخفي حتى انتهاء التحميل */
@@ -198,7 +215,7 @@
       color: #ffffff;
     }
 
-    /* زر تشغيل الصوت الواضح */
+    /* زر تشغيل / إيقاف الصوت الواضح */
     .sound-trigger-btn {
       padding: 9px 12px;
       border-radius: 11px;
@@ -211,6 +228,12 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
+    }
+
+    .sound-trigger-btn.playing {
+      border-color: #f472b6;
+      background: linear-gradient(135deg, #c026d3 0%, #7e22ce 65%, #f59e0b 100%);
+      color: #ffffff;
     }
 
     .sound-trigger-btn:active {
@@ -400,7 +423,7 @@
 </head>
 <body>
 
-  <audio id="welcomeAudio" src="sound/welcomestranger.mp3" preload="auto"></audio>
+  <audio id="welcomeAudio" src="sound/welcomestranger.mp3" preload="auto" loop></audio>
 
   <div class="loader-screen" id="loaderScreen">
     <div class="loader-box">
@@ -409,7 +432,8 @@
       <div class="progress-track">
         <div class="progress-fill" id="progressFill"></div>
       </div>
-      <div class="loader-timer" id="loaderTimer">15s</div>
+      <div class="loader-timer" id="loaderTimer">30s</div>
+      <button type="button" class="loader-audio-btn" id="loaderAudioBtn">🔊 Play Music</button>
     </div>
   </div>
 
@@ -757,8 +781,11 @@
         loaderSub: "Preparing PlayStation 2 library...",
         secUnit: "s",
         readyText: "Ready...",
+        loaderPlay: "🔊 Play Music",
+        loaderStop: "⏸ Stop Music",
         headerSubtitle: "PlayStation 2 Games Library",
         soundBtn: "🔊 Welcome Sound",
+        soundPlaying: "⏸ Stop Sound",
         soundError: "⚠️ Audio file error",
         tabGames: "Games",
         tabEmulators: "Emulators",
@@ -790,8 +817,11 @@
         loaderSub: "جاري تجهيز مكتبة PlayStation 2...",
         secUnit: " ثانية",
         readyText: "جاهز...",
+        loaderPlay: "🔊 تشغيل الأغنية",
+        loaderStop: "⏸ إيقاف الأغنية",
         headerSubtitle: "مكتبة ألعاب PlayStation 2",
         soundBtn: "🔊 صوت الترحيب",
+        soundPlaying: "⏸ إيقاف الصوت",
         soundError: "⚠️ خطأ في ملف الصوت",
         tabGames: "قسم الألعاب",
         tabEmulators: "قسم المحاكيات",
@@ -822,9 +852,11 @@
     let currentLang = "en";
     let currentTab = "games";
     let audioHasError = false;
+    let loaderActive = true;
 
     const welcomeAudio = document.getElementById("welcomeAudio");
     const soundTriggerBtn = document.getElementById("soundTriggerBtn");
+    const loaderAudioBtn = document.getElementById("loaderAudioBtn");
     const loaderScreen = document.getElementById("loaderScreen");
     const appContent = document.getElementById("appContent");
     const progressFill = document.getElementById("progressFill");
@@ -849,51 +881,113 @@
     const thanksCredits = document.getElementById("thanksCredits");
     const closeThanksBtn = document.getElementById("closeThanksBtn");
 
-    function updateSoundButtonLabel() {
-      if (!soundTriggerBtn) return;
+    function updateAudioButtons() {
       const t = translations[currentLang];
-      soundTriggerBtn.textContent = audioHasError ? t.soundError : t.soundBtn;
+      const isPlaying = Boolean(welcomeAudio && !welcomeAudio.paused);
+
+      if (soundTriggerBtn) {
+        soundTriggerBtn.classList.toggle("playing", isPlaying);
+        if (audioHasError) {
+          soundTriggerBtn.textContent = t.soundError;
+        } else if (isPlaying) {
+          soundTriggerBtn.textContent = t.soundPlaying;
+        } else {
+          soundTriggerBtn.textContent = t.soundBtn;
+        }
+      }
+
+      if (loaderAudioBtn) {
+        if (audioHasError) {
+          loaderAudioBtn.textContent = t.soundError;
+        } else if (isPlaying) {
+          loaderAudioBtn.textContent = t.loaderStop;
+        } else {
+          loaderAudioBtn.textContent = t.loaderPlay;
+        }
+      }
     }
 
-    if (welcomeAudio) {
-      welcomeAudio.addEventListener("error", () => {
-        audioHasError = true;
-        updateSoundButtonLabel();
-      });
-      welcomeAudio.addEventListener("canplaythrough", () => {
-        audioHasError = false;
-        updateSoundButtonLabel();
-      });
-      welcomeAudio.load();
-    }
-
-    function playWelcomeSound() {
+    function attemptPlayAudio(resetTime = false) {
       if (!welcomeAudio) return;
-      welcomeAudio.load();
-      welcomeAudio.currentTime = 0;
+      if (resetTime) {
+        welcomeAudio.currentTime = 0;
+      }
       const promise = welcomeAudio.play();
       if (promise && typeof promise.catch === "function") {
         promise.catch(() => {
           if (welcomeAudio.error) {
             audioHasError = true;
-            updateSoundButtonLabel();
           }
+          updateAudioButtons();
         });
       }
     }
 
-    if (soundTriggerBtn) {
-      soundTriggerBtn.addEventListener("click", playWelcomeSound);
+    if (welcomeAudio) {
+      welcomeAudio.addEventListener("error", () => {
+        audioHasError = true;
+        updateAudioButtons();
+      });
+      welcomeAudio.addEventListener("canplaythrough", () => {
+        audioHasError = false;
+        updateAudioButtons();
+      });
+      welcomeAudio.addEventListener("play", updateAudioButtons);
+      welcomeAudio.addEventListener("pause", updateAudioButtons);
+      welcomeAudio.addEventListener("ended", updateAudioButtons);
+      welcomeAudio.load();
     }
 
-    let remainingSeconds = 15;
-    const totalSeconds = 15;
+    function toggleWelcomeSound(fromLoader = false) {
+      if (!welcomeAudio) return;
+      if (audioHasError) {
+        welcomeAudio.load();
+        attemptPlayAudio(true);
+        return;
+      }
+      if (!welcomeAudio.paused) {
+        welcomeAudio.pause();
+        updateAudioButtons();
+      } else {
+        attemptPlayAudio(!fromLoader);
+      }
+    }
+
+    if (soundTriggerBtn) {
+      soundTriggerBtn.addEventListener("click", () => toggleWelcomeSound(false));
+    }
+
+    if (loaderAudioBtn) {
+      loaderAudioBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleWelcomeSound(true);
+      });
+    }
+
+    function unlockLoaderAudioOnce() {
+      if (!loaderActive) return;
+      if (welcomeAudio && welcomeAudio.paused && !audioHasError) {
+        attemptPlayAudio(false);
+      }
+      document.removeEventListener("pointerdown", unlockLoaderAudioOnce);
+      document.removeEventListener("touchstart", unlockLoaderAudioOnce);
+      document.removeEventListener("click", unlockLoaderAudioOnce);
+    }
+
+    document.addEventListener("pointerdown", unlockLoaderAudioOnce, { passive: true });
+    document.addEventListener("touchstart", unlockLoaderAudioOnce, { passive: true });
+    document.addEventListener("click", unlockLoaderAudioOnce, { passive: true });
+
+    const totalSeconds = 30;
+    let remainingSeconds = totalSeconds;
     let elapsed = 0;
 
     function renderTimerText() {
       const t = translations[currentLang];
       loaderTimer.textContent = remainingSeconds > 0 ? `${remainingSeconds}${t.secUnit}` : t.readyText;
     }
+
+    attemptPlayAudio(true);
 
     const countdownInterval = setInterval(() => {
       elapsed++;
@@ -905,10 +999,12 @@
 
       if (elapsed >= totalSeconds) {
         clearInterval(countdownInterval);
+        loaderActive = false;
         loaderScreen.classList.add("hide");
         setTimeout(() => {
           loaderScreen.style.display = "none";
           appContent.style.display = "block";
+          updateAudioButtons();
         }, 400);
       }
     }, 1000);
@@ -954,7 +1050,7 @@
       renderTimerText();
 
       headerSubtitle.textContent = t.headerSubtitle;
-      updateSoundButtonLabel();
+      updateAudioButtons();
       tabGames.textContent = t.tabGames;
       tabEmulators.textContent = t.tabEmulators;
       tabGuides.textContent = t.tabGuides;
