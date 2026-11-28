@@ -178,7 +178,7 @@
       flex-direction: column;
       gap: 12px;
       max-width: 600px;
-      margin: 0 auto 34px;
+      margin: 0 auto 44px;
     }
 
     .top-controls {
@@ -277,10 +277,48 @@
       font-size: 13px;
       outline: none;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      margin-bottom: 10px;
     }
 
     .search-box:focus {
       border-color: #fbbf24;
+    }
+
+    .region-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .region-filter-btn {
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      background: rgba(23, 12, 42, 0.9);
+      color: #e9d5ff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .region-filter-btn.active {
+      background: linear-gradient(135deg, #c026d3 0%, #7e22ce 60%, #f59e0b 100%);
+      color: #ffffff;
+      border-color: #fbbf24;
+    }
+
+    .tip-banner {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 11px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      text-align: center;
+      line-height: 1.55;
     }
 
     .game-item {
@@ -299,7 +337,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badges-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .game-num {
@@ -319,6 +365,17 @@
       font-size: 11px;
       font-weight: bold;
       padding: 2px 9px;
+      border-radius: 8px;
+      direction: ltr;
+    }
+
+    .genre-tag {
+      background-color: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: #fde68a;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 8px;
       border-radius: 8px;
       direction: ltr;
     }
@@ -344,11 +401,18 @@
       color: #e9d5ff;
     }
 
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
     .dl-btn {
-      display: block;
-      width: fit-content;
+      display: inline-block;
       min-width: 125px;
-      margin: 2px auto 0;
       text-align: center;
       text-decoration: none;
       background: linear-gradient(135deg, #c026d3 0%, #7e22ce 55%, #f59e0b 100%);
@@ -362,6 +426,120 @@
 
     .dl-btn:active {
       filter: brightness(1.1);
+    }
+
+    .copy-link-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(232, 121, 249, 0.45);
+      background: rgba(23, 12, 42, 0.95);
+      color: #f5d0fe;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-link-btn.copied {
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
+    .faq-box {
+      margin-top: 4px;
+      background: linear-gradient(155deg, rgba(34, 17, 59, 0.94) 0%, rgba(15, 9, 28, 0.96) 100%);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      border-radius: 15px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .faq-item {
+      border-top: 1px solid rgba(232, 121, 249, 0.2);
+      padding-top: 8px;
+    }
+
+    .faq-q {
+      font-size: 12px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .faq-a {
+      font-size: 11px;
+      color: #e9d5ff;
+      line-height: 1.55;
+    }
+
+    .pagination-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: rgba(18, 9, 34, 0.92);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .pagination-info {
+      font-size: 11px;
+      font-weight: bold;
+      color: #fde68a;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 34px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      background: rgba(34, 17, 59, 0.9);
+      color: #f5d0fe;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: linear-gradient(135deg, #c026d3 0%, #7e22ce 60%, #f59e0b 100%);
+      color: #ffffff;
+      border-color: #fbbf24;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .scroll-top-btn {
+      align-self: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(34, 17, 59, 0.95);
+      color: #fde68a;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .seo-footer {
@@ -449,7 +627,7 @@
     <header class="mobile-header">
       <h1>Welcome to imran lashari website</h1>
       <p id="headerSubtitle">PlayStation 2 (PS2 ISO) Games Library</p>
-      <span class="count-badge" id="gameCount">25 Games Available</span>
+      <span class="count-badge" id="gameCount">74 Games Available</span>
     </header>
 
     <main class="mobile-list" id="gamesList">
@@ -476,235 +654,1134 @@
           type="text"
           id="searchInput"
           class="search-box"
-          placeholder="Search for a PS2 ISO game (e.g. God of War, Black, Naruto)..."
-          style="margin-bottom: 12px;"
+          placeholder="Search for a PS2 ISO game (e.g. God of War, Black, Silent Hill)..."
         />
 
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <div class="game-item">
+        <div class="region-filter-bar" role="group" aria-label="Region Filter">
+          <button type="button" class="region-filter-btn active" data-region="ALL" id="filterAll">All Regions</button>
+          <button type="button" class="region-filter-btn" data-region="USA" id="filterUsa">USA</button>
+          <button type="button" class="region-filter-btn" data-region="EUR" id="filterEur">EUR</button>
+        </div>
+
+        <div class="tip-banner" id="extractTip">
+          Tip: Extract downloaded .zip files first to get the PS2 ISO before loading in AetherSX2. Some external links may expire over time.
+        </div>
+
+        <div id="gamesContainer" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#01</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">God of War II (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/God%20of%20War%20II%20(USA).zip?e=1795909535&s=chgUG2cEcIvKWOjG4OUuVq4SxQPPMHgw1b97n_ppBf0" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/God%20of%20War%20II%20(USA).zip?e=1795909535&s=chgUG2cEcIvKWOjG4OUuVq4SxQPPMHgw1b97n_ppBf0" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#02</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Racing</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Downhill Domination (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Downhill%20Domination%20(USA).zip?e=1795909591&s=ubK3C5330-Zv6ubLJNrmbtrW_0gGBlY53IggWwlmJQM" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Downhill%20Domination%20(USA).zip?e=1795909591&s=ubK3C5330-Zv6ubLJNrmbtrW_0gGBlY53IggWwlmJQM" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#03</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Racing</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Need for Speed - Underground 2 (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Underground%202%20(USA).zip?e=1795909751&s=7ZeGtTqHpsJRZbFLstvqhPSuHoH8KLYHtM6wedZdzZA" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Underground%202%20(USA).zip?e=1795909751&s=7ZeGtTqHpsJRZbFLstvqhPSuHoH8KLYHtM6wedZdzZA" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#04</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Resident Evil 4 (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Resident%20Evil%204%20(USA).zip?e=1795909780&s=8LF3IQa94MvPmFJDCtClMGF_vodaxtAdCsAcM0WUUCo" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Resident%20Evil%204%20(USA).zip?e=1795909780&s=8LF3IQa94MvPmFJDCtClMGF_vodaxtAdCsAcM0WUUCo" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#05</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Wrestling</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">WWE SmackDown Here Comes the Pain (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20Here%20Comes%20the%20Pain%20(USA).zip?e=1795909823&s=uPAV2sA4_EPGjLVwSwAl28ZOBCcLj3eqfgegKdKqQ2Y" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20Here%20Comes%20the%20Pain%20(USA).zip?e=1795909823&s=uPAV2sA4_EPGjLVwSwAl28ZOBCcLj3eqfgegKdKqQ2Y" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#06</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Black (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Black%20(USA).zip?e=1795909860&s=By_EFL33ymIq8Ge5_uAep1IUztjkN6aDSUoHMpG3TjI" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Black%20(USA).zip?e=1795909860&s=By_EFL33ymIq8Ge5_uAep1IUztjkN6aDSUoHMpG3TjI" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#07</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Racing</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Need for Speed - Most Wanted - Black Edition (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Most%20Wanted%20-%20Black%20Edition%20(USA).zip?e=1795909905&s=W5GMsM44VsNG9I67SgrbREhOwA8Zn4tCKd23UF3-J9Y" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Most%20Wanted%20-%20Black%20Edition%20(USA).zip?e=1795909905&s=W5GMsM44VsNG9I67SgrbREhOwA8Zn4tCKd23UF3-J9Y" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#08</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">God Hand (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/God%20Hand%20(USA).zip?e=1795909935&s=YYH8OuXD03E-39Ea2Xkl1Iv0a-2dem2bE76aHaYo5OQ" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/God%20Hand%20(USA).zip?e=1795909935&s=YYH8OuXD03E-39Ea2Xkl1Iv0a-2dem2bE76aHaYo5OQ" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#09</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Mortal Kombat - Shaolin Monks (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Mortal%20Kombat%20-%20Shaolin%20Monks%20(USA).zip?e=1795909972&s=VKtqU210JZXxUSQN8bsYwwRI-2xnzc-TiDWQLAGTe-w" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Mortal%20Kombat%20-%20Shaolin%20Monks%20(USA).zip?e=1795909972&s=VKtqU210JZXxUSQN8bsYwwRI-2xnzc-TiDWQLAGTe-w" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="EUR">
             <div class="item-top">
               <span class="game-num">#10</span>
-              <span class="region-tag">PS2 ISO • EUR</span>
+              <div class="badges-right">
+                <span class="genre-tag">Fighting</span>
+                <span class="region-tag">PS2 ISO • EUR</span>
+              </div>
             </div>
             <div class="game-title">Naruto Shippuden - Ultimate Ninja 5 (Europe) (EnFrDeEsIt)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Naruto%20Shippuden%20-%20Ultimate%20Ninja%205%20(Europe)%20(EnFrDeEsIt).zip?e=1795910003&s=kipk2qBGRcIMd7C-wKqiuFE5Xlx-VG9YGBCUQNGbPIM" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Naruto%20Shippuden%20-%20Ultimate%20Ninja%205%20(Europe)%20(EnFrDeEsIt).zip?e=1795910003&s=kipk2qBGRcIMd7C-wKqiuFE5Xlx-VG9YGBCUQNGbPIM" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#11</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Racing</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Gran Turismo 4</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Gran%20Turismo%204%20(USA)%20(v2.00).zip?e=1795935387&s=PbSvXkbwNMbzkM7QfrsiAUbCy44oFyKdWhlj2Mv8Ssg" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Gran%20Turismo%204%20(USA)%20(v2.00).zip?e=1795935387&s=PbSvXkbwNMbzkM7QfrsiAUbCy44oFyKdWhlj2Mv8Ssg" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#12</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Warriors The (USA) (EnFrDeEsIt)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Warriors%20The%20(USA)%20(EnFrDeEsIt).zip?e=1795953632&s=Wl1ABRtBUWzwdmfqNx2Te0MzWK9VA5c0triN1gZhyrU" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Warriors%20The%20(USA)%20(EnFrDeEsIt).zip?e=1795953632&s=Wl1ABRtBUWzwdmfqNx2Te0MzWK9VA5c0triN1gZhyrU" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#13</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Fighting</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Urban Reign (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Urban%20Reign%20(USA).zip?e=1795953685&s=hPJ1XEe9GHlD70h44ZumeZ2v4yuieKg_zqaCszyA9AY" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Urban%20Reign%20(USA).zip?e=1795953685&s=hPJ1XEe9GHlD70h44ZumeZ2v4yuieKg_zqaCszyA9AY" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#14</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Hitman - Blood Money (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Hitman%20-%20Blood%20Money%20(USA).zip?e=1795953735&s=brYHMH-llfVdhT2oyTP27KlI0-UEEYPNkxcxjgkMcQw" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Hitman%20-%20Blood%20Money%20(USA).zip?e=1795953735&s=brYHMH-llfVdhT2oyTP27KlI0-UEEYPNkxcxjgkMcQw" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#15</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Racing</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Need for Speed - Underground (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Underground%20(USA).zip?e=1795953767&s=FVZXYCOrFRKaNIUeObQv_Va51A9j5Cv0CbqtCu4_7qE" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Underground%20(USA).zip?e=1795953767&s=FVZXYCOrFRKaNIUeObQv_Va51A9j5Cv0CbqtCu4_7qE" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#16</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Grand Theft Auto III (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Grand%20Theft%20Auto%20III%20(USA).zip?e=1795953805&s=7AZetwGgZXX10F_QXJRN-8GOc362usjWOM4Gy1nfU6I" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Grand%20Theft%20Auto%20III%20(USA).zip?e=1795953805&s=7AZetwGgZXX10F_QXJRN-8GOc362usjWOM4Gy1nfU6I" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="EUR">
             <div class="item-top">
               <span class="game-num">#17</span>
-              <span class="region-tag">PS2 ISO • EUR</span>
+              <div class="badges-right">
+                <span class="genre-tag">Sports</span>
+                <span class="region-tag">PS2 ISO • EUR</span>
+              </div>
             </div>
             <div class="game-title">FIFA 14 (Europe) (EnEsPtPl)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/FIFA%2014%20(Europe)%20(EnEsPtPl).zip?e=1795953840&s=BRPGU8o2SgDzsKllwbf_r5L3462kpKgkQzwUHrX1d5w" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/FIFA%2014%20(Europe)%20(EnEsPtPl).zip?e=1795953840&s=BRPGU8o2SgDzsKllwbf_r5L3462kpKgkQzwUHrX1d5w" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#18</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">LEGO Batman - The Videogame (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/LEGO%20Batman%20-%20The%20Videogame%20(USA).zip?e=1795953878&s=sfeptVM-4wPc1sYBp4HsAjJ8zYtniMt1tKJcYAprXFw" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/LEGO%20Batman%20-%20The%20Videogame%20(USA).zip?e=1795953878&s=sfeptVM-4wPc1sYBp4HsAjJ8zYtniMt1tKJcYAprXFw" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#19</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Jet Li - Rise to Honor (USA) (EnZh)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Jet%20Li%20-%20Rise%20to%20Honor%20(USA)%20(EnZh).zip?e=1795953907&s=-Rq9zkxNqmYXI6yI-WY2NAbVx9z2N06u8O2nMeSXyKg" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Jet%20Li%20-%20Rise%20to%20Honor%20(USA)%20(EnZh).zip?e=1795953907&s=-Rq9zkxNqmYXI6yI-WY2NAbVx9z2N06u8O2nMeSXyKg" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#20</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Ben 10 - Protector of Earth (USA)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Ben%2010%20-%20Protector%20of%20Earth%20(USA).zip?e=1795953965&s=6x3byk_XZeTMH1gx-VoHuVXHpVQjgL0ItLu_3t9xF6g" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Ben%2010%20-%20Protector%20of%20Earth%20(USA).zip?e=1795953965&s=6x3byk_XZeTMH1gx-VoHuVXHpVQjgL0ItLu_3t9xF6g" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#21</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Prince of Persia - Warrior Within (USA) (EnFrEs)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Prince%20of%20Persia%20-%20Warrior%20Within%20(USA)%20(EnFrEs).zip?e=1795954002&s=Nms7s3EGohzxoCI6WLKH8TRmGZ3XjD6uh2EjTEPC2bg" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Prince%20of%20Persia%20-%20Warrior%20Within%20(USA)%20(EnFrEs).zip?e=1795954002&s=Nms7s3EGohzxoCI6WLKH8TRmGZ3XjD6uh2EjTEPC2bg" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="EUR">
             <div class="item-top">
               <span class="game-num">#22</span>
-              <span class="region-tag">PS2 ISO • EUR</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • EUR</span>
+              </div>
             </div>
             <div class="game-title">Silent Hill 2 - Directors Cut (Europe) (EnFrDeEsIt)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%202%20-%20Directors%20Cut%20(Europe)%20(EnFrDeEsIt).zip?e=1795954121&s=F-SQijuM5WFzbBSRI7MZSCgl_TeIUMD6LEtxoxLbdQg" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%202%20-%20Directors%20Cut%20(Europe)%20(EnFrDeEsIt).zip?e=1795954121&s=F-SQijuM5WFzbBSRI7MZSCgl_TeIUMD6LEtxoxLbdQg" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#23</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Ratchet &amp; Clank (USA) (EnFrDeEsIt)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Ratchet%20%20Clank%20(USA)%20(EnFrDeEsIt).zip?e=1795955002&s=rRGpYJ8QxaBYDYlrS2LPhvlfWLk0O7o7J3J_8bD8YK4" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Ratchet%20%20Clank%20(USA)%20(EnFrDeEsIt).zip?e=1795955002&s=rRGpYJ8QxaBYDYlrS2LPhvlfWLk0O7o7J3J_8bD8YK4" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="USA">
             <div class="item-top">
               <span class="game-num">#24</span>
-              <span class="region-tag">PS2 ISO • USA</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
             </div>
             <div class="game-title">Silent Hill 3 (USA) (EnJaFrDeEsItKo)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%203%20(USA)%20(EnJaFrDeEsItKo).zip?e=1795955048&s=YOwKgPRIclrBJNGKO6tddX-Z-kdtH1u1_D7GONO9uXE" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%203%20(USA)%20(EnJaFrDeEsItKo).zip?e=1795955048&s=YOwKgPRIclrBJNGKO6tddX-Z-kdtH1u1_D7GONO9uXE" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
 
-          <div class="game-item">
+          <div class="game-item" data-region="EUR">
             <div class="item-top">
               <span class="game-num">#25</span>
-              <span class="region-tag">PS2 ISO • EUR</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • EUR</span>
+              </div>
             </div>
             <div class="game-title">Crash of the Titans (Europe Australia) (EnFrEsItNl)</div>
-            <a href="https://sto.romsfast.com/PS2-Redump/Crash%20of%20the%20Titans%20(Europe%20Australia)%20(EnFrEsItNl).zip?e=1795955348&s=A-UDaFDGicRV8ftxOZ9lmhj1DgDNahzO3tXWzCkhvd0" download class="dl-btn">Direct Download</a>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Crash%20of%20the%20Titans%20(Europe%20Australia)%20(EnFrEsItNl).zip?e=1795955348&s=A-UDaFDGicRV8ftxOZ9lmhj1DgDNahzO3tXWzCkhvd0" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
           </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#26</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Alone in the Dark (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Alone%20in%20the%20Dark%20(USA).zip?e=1795984584&s=PPGWk4dWXZ5_-7_SzNoBSTIKaswEhlH8u5W0y_a-DCY" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#27</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Killzone (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Killzone%20(USA).zip?e=1795984518&s=85f_7s940nugJpOBUXni4EQvbpvxO4-IKTDeeCTwgag" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#28</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Just Cause (USA) (EnFrEs)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Just%20Cause%20(USA)%20(EnFrEs).zip?e=1795984404&s=VdOtjjsxl2Xp-Xx5dRMlP8GDaUmWknt9uDibte6Sf5Y" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#29</span>
+              <div class="badges-right">
+                <span class="genre-tag">Racing</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Midnight Club II (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Midnight%20Club%20II%20(USA).zip?e=1795984337&s=HFkGCNbpwUbGEVLoLSdkxGuzY4k63qWtrLUBsYc5vMY" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#30</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">25 to Life (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/25%20to%20Life%20(USA).zip?e=1795984315&s=jR0gHUGNIVUTQzxZck6qnXuxSSoN4d2k8yh34rhhRLo" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#31</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Silent Hill - Shattered Memories (USA) (EnFrEs)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%20-%20Shattered%20Memories%20(USA)%20(EnFrEs).zip?e=1795984272&s=MgMDME70xzuBkEWw0BJ1EjDQw-HRQe0bhgnzhdzBGZo" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#32</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Spider-Man - Web of Shadows - Amazing Allies Edition (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Spider-Man%20-%20Web%20of%20Shadows%20-%20Amazing%20Allies%20Edition%20(USA).zip?e=1795984244&s=PiCSnLyWm2OObMSThVGc3CMUMEsvHNFSryUTCcJfre0" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#33</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">X-Men Legends (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/X-Men%20Legends%20(USA).zip?e=1795984195&s=063GB0RSyM7mlk7D9x3V06zp-r0drLMbmHdaCpNKt9U" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#34</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">007 - From Russia with Love (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/007%20-%20From%20Russia%20with%20Love%20(USA).zip?e=1795984140&s=r_tfvf1R3G6A6Rc5wG-SSUbyngcpqzx9hR82Qo3DSTs" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#35</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Rayman 3 - Hoodlum Havoc (USA) (EnFrDeEsIt)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Rayman%203%20-%20Hoodlum%20Havoc%20(USA)%20(EnFrDeEsIt).zip?e=1795984080&s=9RwetfaZfwKPseV9lYHJR3BoiXm4_q9jedb_mljUsao" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#36</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Evil Dead - Regeneration (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Evil%20Dead%20-%20Regeneration%20(USA).zip?e=1795984045&s=4Cs9QQ1UaQ5uvG6IwuAZyfrnuiWO4C83-pJce1W0ZUc" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#37</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Driv3r (USA) (EnFrEs)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Driv3r%20(USA)%20(EnFrEs).zip?e=1795983778&s=qKQqadhPbquV_AXLJ7HTsNArtLqJi1crlIOVTZYcubo" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#38</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Harry Potter and the Order of the Phoenix (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Harry%20Potter%20and%20the%20Order%20of%20the%20Phoenix%20(USA).zip?e=1795983718&s=UYwcYV2L3r4bNYvnq6SoBlT5oNY_e7hvhSc-LyrXttg" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#39</span>
+              <div class="badges-right">
+                <span class="genre-tag">Wrestling</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">WWE SmackDown Shut Your Mouth (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20Shut%20Your%20Mouth%20(USA).zip?e=1795983663&s=O4fUmgr_vST51530CMTRCknTzFEFEY3OwICiibD5p40" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#40</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">007 - Everything or Nothing (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/007%20-%20Everything%20or%20Nothing%20(USA).zip?e=1795983627&s=3p-L94pNdltRNqe06YbqYp5-0gBDrllFQVKTApZQSww" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#41</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">True Crime - Streets of LA (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/True%20Crime%20-%20Streets%20of%20LA%20(USA).zip?e=1795983588&s=JB-KS_IgS6k2-MA5ICo5qljABB5uNvEAt1tKu3tnNNw" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#42</span>
+              <div class="badges-right">
+                <span class="genre-tag">Sports</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">NBA 2K12 (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/NBA%202K12%20(USA).zip?e=1795983555&s=Tt7rXXV_kH8dLwx1jaYA6LaQS3b8R77G36aA9lx4zCo" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#43</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Hitman - Contracts (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Hitman%20-%20Contracts%20(USA).zip?e=1795983523&s=hGYuCmBQ8YDQ-QRiYdvDbPrrgy-JKCIh4amEFuo86r4" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#44</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Justice League Heroes (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Justice%20League%20Heroes%20(USA).zip?e=1795983494&s=Uf2En4nEn7CUhJCIRRadshgc65fuy80yXyXkMuBqMLY" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#45</span>
+              <div class="badges-right">
+                <span class="genre-tag">Wrestling</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">WWE SmackDown vs. Raw 2006 (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20vs.%20Raw%202006%20(USA).zip?e=1795983463&s=463Zu4xexpF3H9jbuF1duVoa7NoqK10I2uJ-YVaj-a4" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#46</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Lara Croft Tomb Raider - Anniversary (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Lara%20Croft%20Tomb%20Raider%20-%20Anniversary%20(USA).zip?e=1795983411&s=NlocA92HImqApLR7E19rG4AsqxdVHNY_Czctl-RoCVw" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#47</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Star Wars - The Force Unleashed (USA) (EnFr)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Star%20Wars%20-%20The%20Force%20Unleashed%20(USA)%20(EnFr).zip?e=1795983294&s=Tb5Qz3ib1iuDY3ExnQ2yUpz-GmeSNu7Cxr7wd0QzL-k" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#48</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Sniper Elite (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Sniper%20Elite%20(USA).zip?e=1795983257&s=BOC3iZgNAtzCzl-EgocxLoSDKp4Vl5KGTCEyYmymZAY" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#49</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Medal of Honor - Rising Sun (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Medal%20of%20Honor%20-%20Rising%20Sun%20(USA).zip?e=1795983230&s=fLdLh7SdFZ2lhFxuFEijb9LdR3tujkL6QZunQy8KoCI" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#50</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">LEGO Star Wars II - The Original Trilogy (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/LEGO%20Star%20Wars%20II%20-%20The%20Original%20Trilogy%20(USA).zip?e=1795983198&s=vSb3UT8qDqfBkIpxuqRefCt1EzRttb40pU-Upt1V-6M" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#51</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Tom Clancys Splinter Cell (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Tom%20Clancys%20Splinter%20Cell%20(USA).zip?e=1795983150&s=UBn9nGy8aBy8GK_nIJov4gZ7357NonP4Ocw7WXa2B0w" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#52</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Twisted Metal - Black (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Twisted%20Metal%20-%20Black%20(USA).zip?e=1795983047&s=XlAzdN1J8LAfghFZtIUpdWHIGh_IyqKwtGNj6WNlZpA" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#53</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Van Helsing (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Van%20Helsing%20(USA).zip?e=1795983021&s=tEgatWV0T9DaWMiftsM_pkMJXy4wiUxkyIcJvAk_4AI" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#54</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Yakuza 2 (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Yakuza%202%20(USA).zip?e=1795982988&s=-K5XKDtnpVJ_om1ngaoqkISw5Uiawo_w3gYNoVKlxzw" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#55</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">007 - Nightfire (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/007%20-%20Nightfire%20(USA).zip?e=1795982914&s=UC4HzZ-ebIGWZmL1GnRYUhEVwny5ClUkN3VdPgQQBRI" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#56</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Resident Evil - Outbreak - File 2 (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Resident%20Evil%20-%20Outbreak%20-%20File%202%20(USA).zip?e=1795982885&s=WsU1OMN6iOqCRzprNb2udGhPDP6_4nW2AhflDd1qGsM" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#57</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">50 Cent - Bulletproof (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/50%20Cent%20-%20Bulletproof%20(USA).zip?e=1795982846&s=hikiNu0hjaRvWyTM-X0-i28aKNBBOL1MBVJu2QGb7Cw" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#58</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Disney-Pixar Toy Story 3 (USA) (EnFrEs)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Disney-Pixar%20Toy%20Story%203%20(USA)%20(EnFrEs).zip?e=1795982810&s=X_kNVy3Wp9T9Qc8cQPTdjYSnPVQOw9naqTRnFJbsaZ0" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#59</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Silent Hill 4 - The Room (USA) (EnJa)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%204%20-%20The%20Room%20(USA)%20(EnJa).zip?e=1795982784&s=6kYoa9e1glE_BNcRsstGZD545zXyxV9YSQIrNk2w-Qg" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#60</span>
+              <div class="badges-right">
+                <span class="genre-tag">Horror</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Silent Hill Origins (USA) (EnFrDeEsIt)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%20Origins%20(USA)%20(EnFrDeEsIt).zip?e=1795982745&s=65AgedIQFKapoUW6b2hisngFTzWJKSzMm8Y8ILbwyAE" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#61</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Manhunt 2 (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Manhunt%202%20(USA).zip?e=1795982712&s=hQUnqRG4LTRwn1fg2Q4FElVmpfq5Z4GdPpKHEkBsJsE" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#62</span>
+              <div class="badges-right">
+                <span class="genre-tag">Wrestling</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">WWE SmackDown vs. Raw 2007 (USA) (v1.01)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20vs.%20Raw%202007%20(USA)%20(v1.01).zip?e=1795982688&s=WR-E4XksCU4he9ZJSBjtqwAa9C2TO0uDlZIvIgg_PBw" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#63</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Tomb Raider - Underworld (USA) (EnFrEs)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Tomb%20Raider%20-%20Underworld%20(USA)%20(EnFrEs).zip?e=1795982655&s=HLN93rvrqI4IEPnBBk0E4ESuc5WPTKa56gJALtVmwhc" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#64</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Crash - Mind over Mutant (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Crash%20-%20Mind%20over%20Mutant%20(USA).zip?e=1795982621&s=nRjncBmmK6l-f2C7c41fu8Dhh4dskrXsot92UiA3xhE" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#65</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Incredible Hulk The (USA) (EnFr)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Incredible%20Hulk%20The%20(USA)%20(EnFr).zip?e=1795982581&s=bq3PJTgTbJypvlZiRgeS5xWQNVxQMAVNHs32F-7OzeM" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#66</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Max Payne 2 - The Fall of Max Payne (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Max%20Payne%202%20-%20The%20Fall%20of%20Max%20Payne%20(USA).zip?e=1795982541&s=QYW-bet4nWPCrtR-Qo0Yb8MO8UHTgPwMzKbXTk7LSrE" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#67</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Disney-Pixar The Incredibles (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Disney-Pixar%20The%20Incredibles%20(USA).zip?e=1795982502&s=jhaIZ51a1QxNszP-B-xDj2NqI_TZF0pdGPyaZqNX2ZM" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#68</span>
+              <div class="badges-right">
+                <span class="genre-tag">Adventure</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Disney-Pixar Ratatouille (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Disney-Pixar%20Ratatouille%20(USA).zip?e=1795982451&s=y0yIEVlWnTk2p-gvmNxLZ1BzVE-fkemCySG57pnoSVQ" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#69</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Gun (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Gun%20(USA).zip?e=1795982396&s=rVqvYyHoaDGrBMUMmcbeujVXy5Wu1tiJVzCqritqBdA" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#70</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Transformers - The Game (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Transformers%20-%20The%20Game%20(USA).zip?e=1795982370&s=NajHXY8LvoyHpDjLnH-g6CaUwduJhxHcor99-afoT2Y" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="EUR">
+            <div class="item-top">
+              <span class="game-num">#71</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • EUR</span>
+              </div>
+            </div>
+            <div class="game-title">Jackie Chan Adventures (Europe Australia) (EnFrDeEsItNlPt)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Jackie%20Chan%20Adventures%20(Europe%20Australia)%20(EnFrDeEsItNlPt).zip?e=1795982296&s=K8lB-IIayQNS2sidrfWoKEB7m23Z51MgEmk3Qc_0FnA" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#72</span>
+              <div class="badges-right">
+                <span class="genre-tag">Shooter</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Max Payne (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Max%20Payne%20(USA).zip?e=1795982251&s=MUvy0te4ZINoQ8DjjFYY5g6LE16pc9GC2lUzu_MkILc" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#73</span>
+              <div class="badges-right">
+                <span class="genre-tag">Sports</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">SSX 3 (USA)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/SSX%203%20(USA).zip?e=1795982223&s=nKsBdCwqTq_CV3t0mJco6GzKmcwL4f-N-xSaxYNfvMI" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="game-item" data-region="USA">
+            <div class="item-top">
+              <span class="game-num">#74</span>
+              <div class="badges-right">
+                <span class="genre-tag">Action</span>
+                <span class="region-tag">PS2 ISO • USA</span>
+              </div>
+            </div>
+            <div class="game-title">Hitman 2 - Silent Assassin (USA) (v3.01)</div>
+            <div class="card-actions">
+              <a href="https://sto.romsfast.com/PS2-Redump/Hitman%202%20-%20Silent%20Assassin%20(USA)%20(v3.01).zip?e=1795982149&s=-lKKepsm_8TtXyfprGbiZVOdiK8ATLSj7kNZTXQTyU0" download class="dl-btn">Direct Download</a>
+              <button type="button" class="copy-link-btn">Copy Link</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pagination-bar" id="paginationBar">
+          <div class="pagination-info" id="paginationInfo">Page 1 of 8</div>
+          <div class="pagination-buttons" id="paginationButtons"></div>
         </div>
       </div>
 
@@ -717,7 +1794,9 @@
             </div>
             <div class="game-title">AetherSX2 v1.5-4248</div>
             <p class="emu-desc" id="emuDesc1">PlayStation 2 emulator for Android devices to run PS2 ISO games.</p>
-            <a href="https://github.com/aetheersx2/latest-version/releases/download/ver.5/aethersx2-v1-5-4248.apk" download class="dl-btn" id="emuDl1">Download Emulator</a>
+            <div class="card-actions">
+              <a href="https://github.com/aetheersx2/latest-version/releases/download/ver.5/aethersx2-v1-5-4248.apk" download class="dl-btn" id="emuDl1">Download Emulator</a>
+            </div>
           </div>
 
           <div class="game-item">
@@ -727,7 +1806,9 @@
             </div>
             <div class="game-title">AetherSX2 BIOS (USA)</div>
             <p class="emu-desc" id="emuDesc2">USA BIOS file required to run the emulator.</p>
-            <a href="https://github.com/aetheersx2/bios-version/releases/download/usa-ver/AetherSX2-BIOS-USA-aetherrsx2.com.bin" download class="dl-btn" id="emuDl2">Download BIOS</a>
+            <div class="card-actions">
+              <a href="https://github.com/aetheersx2/bios-version/releases/download/usa-ver/AetherSX2-BIOS-USA-aetherrsx2.com.bin" download class="dl-btn" id="emuDl2">Download BIOS</a>
+            </div>
           </div>
 
           <div class="game-item">
@@ -737,7 +1818,9 @@
             </div>
             <div class="game-title">AetherSX2 BIOS (Europe)</div>
             <p class="emu-desc" id="emuDesc3">Europe BIOS file for running European region games.</p>
-            <a href="https://github.com/aetheersx2/bios-version/releases/download/Euro-ver/AetherSX2-BIOS-Europe-aetherrsx2.com.bin" download class="dl-btn" id="emuDl3">Download BIOS</a>
+            <div class="card-actions">
+              <a href="https://github.com/aetheersx2/bios-version/releases/download/Euro-ver/AetherSX2-BIOS-Europe-aetherrsx2.com.bin" download class="dl-btn" id="emuDl3">Download BIOS</a>
+            </div>
           </div>
         </div>
       </div>
@@ -751,7 +1834,9 @@
             </div>
             <div class="guide-title" id="guideTitle1">How to Download and Add Games to the Emulator</div>
             <p class="emu-desc" id="guideDesc1">Video guide showing how to extract PS2 ISO game files and add them to AetherSX2 step by step.</p>
-            <a href="https://youtube.com/shorts/AtwVs0jXZKU?si=9C9jidYFxgr_MuGt" target="_blank" rel="noopener noreferrer" class="dl-btn" id="guideBtn1">Watch Video</a>
+            <div class="card-actions">
+              <a href="https://youtube.com/shorts/AtwVs0jXZKU?si=9C9jidYFxgr_MuGt" target="_blank" rel="noopener noreferrer" class="dl-btn" id="guideBtn1">Watch Video</a>
+            </div>
           </div>
 
           <div class="game-item">
@@ -761,10 +1846,33 @@
             </div>
             <div class="guide-title" id="guideTitle2">Best Settings for Smooth Emulator Performance</div>
             <p class="emu-desc" id="guideDesc2">Video guide covering the best speed and resolution settings for smooth gameplay without lag.</p>
-            <a href="https://www.youtube.com/watch?v=xffEuCVSJFw" target="_blank" rel="noopener noreferrer" class="dl-btn" id="guideBtn2">Watch Video</a>
+            <div class="card-actions">
+              <a href="https://www.youtube.com/watch?v=xffEuCVSJFw" target="_blank" rel="noopener noreferrer" class="dl-btn" id="guideBtn2">Watch Video</a>
+            </div>
+          </div>
+
+          <div class="faq-box">
+            <div class="faq-heading" id="faqHeading">Quick FAQ</div>
+
+            <div class="faq-item">
+              <div class="faq-q" id="faqQ1">How do I extract the downloaded game?</div>
+              <div class="faq-a" id="faqA1">Use a file extractor app (like ZArchiver on Android) to extract the .zip file and get the .iso file.</div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q" id="faqQ2">Where do I select the BIOS file?</div>
+              <div class="faq-a" id="faqA2">Open AetherSX2, go to BIOS setup, and choose the USA or Europe .bin BIOS file you downloaded.</div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q" id="faqQ3">How do I reduce lag in heavy games?</div>
+              <div class="faq-a" id="faqA3">Keep resolution at 1x native on mid-range phones and adjust EE Cycle Rate if needed.</div>
+            </div>
           </div>
         </div>
       </div>
+
+      <button type="button" class="scroll-top-btn" id="scrollTopBtn">↑ Back to Top</button>
 
       <footer class="seo-footer">
         Imran Lashari PS2 Store — PlayStation 2 (PS2 ISO) Games, AetherSX2 Android Emulator &amp; BIOS Library.
@@ -784,6 +1892,8 @@
   </div>
 
   <script>
+    const GAMES_PER_PAGE = 10;
+
     const translations = {
       en: {
         dir: "ltr",
@@ -800,11 +1910,21 @@
         tabGames: "Games",
         tabEmulators: "Emulators",
         tabGuides: "Guides",
-        searchPlaceholder: "Search for a PS2 ISO game (e.g. God of War, Black, Naruto)...",
+        searchPlaceholder: "Search for a PS2 ISO game (e.g. God of War, Black, Silent Hill)...",
+        filterAll: "All Regions",
+        filterUsa: "USA",
+        filterEur: "EUR",
+        extractTip: "Tip: Extract downloaded .zip files first to get the PS2 ISO before loading in AetherSX2. Some external links may expire over time.",
         gameDl: "Direct Download",
+        copyLink: "Copy Link",
+        copiedLink: "Copied ✓",
         gamesCount: (n) => `${n} Games Available`,
         emuCount: (n) => `${n} Files Available`,
         guidesCount: (n) => `${n} Guides Available`,
+        prevPage: "Prev",
+        nextPage: "Next",
+        pageInfo: (page, totalPages) => `Page ${page} of ${totalPages}`,
+        scrollTop: "↑ Back to Top",
         emuDesc1: "PlayStation 2 emulator for Android devices to run PS2 ISO games.",
         emuDesc2: "USA BIOS file required to run the emulator.",
         emuDesc3: "Europe BIOS file for running European region games.",
@@ -817,6 +1937,13 @@
         guideTitle2: "Best Settings for Smooth Emulator Performance",
         guideDesc2: "Video guide covering the best speed and resolution settings for smooth gameplay without lag.",
         watchVideo: "Watch Video",
+        faqHeading: "Quick FAQ",
+        faqQ1: "How do I extract the downloaded game?",
+        faqA1: "Use a file extractor app (like ZArchiver on Android) to extract the .zip file and get the .iso file.",
+        faqQ2: "Where do I select the BIOS file?",
+        faqA2: "Open AetherSX2, go to BIOS setup, and choose the USA or Europe .bin BIOS file you downloaded.",
+        faqQ3: "How do I reduce lag in heavy games?",
+        faqA3: "Keep resolution at 1x native on mid-range phones and adjust EE Cycle Rate if needed.",
         thanksHeading: "Thank you for downloading the game!",
         thanksCredits: "Thanks to Mohammad Haroon and Imran Lashari for sharing games on the website.",
         closeThanks: "OK"
@@ -836,11 +1963,21 @@
         tabGames: "قسم الألعاب",
         tabEmulators: "قسم المحاكيات",
         tabGuides: "قسم الشروحات",
-        searchPlaceholder: "ابحث عن لعبة PS2 ISO (مثال: God of War, Black, Naruto)...",
+        searchPlaceholder: "ابحث عن لعبة PS2 ISO (مثال: God of War, Black, Silent Hill)...",
+        filterAll: "كل النسخ",
+        filterUsa: "أمريكي (USA)",
+        filterEur: "أوروبي (EUR)",
+        extractTip: "تنبيه: فك ضغط ملف (.zip) أولاً للحصول على ملف PS2 ISO قبل إضافته في المحاكي، وقد تنتهي صلاحية بعض الروابط الخارجية مع الوقت.",
         gameDl: "تحميل مباشر",
+        copyLink: "نسخ الرابط",
+        copiedLink: "تم النسخ ✓",
         gamesCount: (n) => `${n} ألعاب متوفرة`,
         emuCount: (n) => `${n} ملفات متوفرة`,
         guidesCount: (n) => `${n} شروحات متوفرة`,
+        prevPage: "السابق",
+        nextPage: "التالي",
+        pageInfo: (page, totalPages) => `صفحة ${page} من ${totalPages}`,
+        scrollTop: "↑ العودة للأعلى",
         emuDesc1: "محاكي PlayStation 2 لأجهزة أندرويد لتشغيل ألعاب PS2 ISO.",
         emuDesc2: "ملف BIOS الأمريكي المطلوب لتشغيل المحاكي.",
         emuDesc3: "ملف BIOS الأوروبي لتشغيل ألعاب النسخة الأوروبية.",
@@ -853,6 +1990,13 @@
         guideTitle2: "أفضل إعدادات لتشغيل المحاكي بسلاسة",
         guideDesc2: "فيديو يشرح أفضل إعدادات الأداء والدقة للحصول على أفضل فريمات بدون تقطيع.",
         watchVideo: "مشاهدة الفيديو",
+        faqHeading: "أسئلة شائعة سريعة",
+        faqQ1: "كيف أفك ضغط ملف اللعبة بعد التحميل؟",
+        faqA1: "استخدم تطبيق فك الضغط مثل ZArchiver على الأندرويد لفك ملف .zip واستخراج ملف .iso.",
+        faqQ2: "وين أختار ملف الـ BIOS؟",
+        faqA2: "افتح محاكي AetherSX2 ثم اختر ملف الـ BIOS الأمريكي أو الأوروبي بصيغة .bin الذي قمت بتحميله.",
+        faqQ3: "كيف أخفف التقطيع في الألعاب الثقيلة؟",
+        faqA3: "خلّ الدقة على 1x Native في الأجهزة المتوسطة وعدّل EE Cycle Rate حسب الحاجة.",
         thanksHeading: "شكراً لتحميل اللعبة!",
         thanksCredits: "شكراً لمحمد هارون وعمران لاشاري على مشاركة الألعاب في الموقع.",
         closeThanks: "حسناً"
@@ -861,6 +2005,8 @@
 
     let currentLang = "en";
     let currentTab = "games";
+    let currentRegion = "ALL";
+    let currentPage = 1;
     let audioHasError = false;
     let loaderActive = true;
 
@@ -877,7 +2023,8 @@
     const btnLangAr = document.getElementById("btnLangAr");
     const headerSubtitle = document.getElementById("headerSubtitle");
     const searchInput = document.getElementById("searchInput");
-    const items = document.querySelectorAll("#gamesSection .game-item");
+    const regionButtons = Array.from(document.querySelectorAll(".region-filter-btn"));
+    const items = Array.from(document.querySelectorAll("#gamesContainer .game-item"));
     const gameCount = document.getElementById("gameCount");
     const tabGames = document.getElementById("tabGames");
     const tabEmulators = document.getElementById("tabEmulators");
@@ -885,6 +2032,11 @@
     const gamesSection = document.getElementById("gamesSection");
     const emulatorsSection = document.getElementById("emulatorsSection");
     const guidesSection = document.getElementById("guidesSection");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    const paginationBar = document.getElementById("paginationBar");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const paginationButtons = document.getElementById("paginationButtons");
 
     const thanksModal = document.getElementById("thanksModal");
     const thanksHeading = document.getElementById("thanksHeading");
@@ -1026,24 +2178,94 @@
       }
     }, 1000);
 
+    function renderPagination(totalMatchingItems, isFiltered) {
+      const t = translations[currentLang];
+      const totalPages = Math.max(Math.ceil(totalMatchingItems / GAMES_PER_PAGE), 1);
+
+      if (currentPage > totalPages) {
+        currentPage = totalPages;
+      }
+
+      if (totalMatchingItems <= GAMES_PER_PAGE && !isFiltered) {
+        paginationBar.style.display = "none";
+        return;
+      }
+
+      paginationBar.style.display = "flex";
+      paginationInfo.textContent = t.pageInfo(currentPage, totalPages);
+      paginationButtons.innerHTML = "";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = t.prevPage;
+      prevBtn.disabled = currentPage <= 1;
+      prevBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          updateBadgeAndFilter();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      paginationButtons.appendChild(prevBtn);
+
+      for (let p = 1; p <= totalPages; p++) {
+        const pageBtn = document.createElement("button");
+        pageBtn.type = "button";
+        pageBtn.className = "page-btn" + (p === currentPage ? " active" : "");
+        pageBtn.textContent = String(p);
+        pageBtn.addEventListener("click", () => {
+          currentPage = p;
+          updateBadgeAndFilter();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        paginationButtons.appendChild(pageBtn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "page-btn";
+      nextBtn.textContent = t.nextPage;
+      nextBtn.disabled = currentPage >= totalPages;
+      nextBtn.addEventListener("click", () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          updateBadgeAndFilter();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      paginationButtons.appendChild(nextBtn);
+    }
+
     function updateBadgeAndFilter() {
       const t = translations[currentLang];
 
       if (currentTab === "games") {
         const q = searchInput.value.trim().toLowerCase();
-        let visible = 0;
+        const isFiltered = q.length > 0 || currentRegion !== "ALL";
 
-        items.forEach((item) => {
+        const matchingItems = items.filter((item) => {
           const title = item.querySelector(".game-title").textContent.toLowerCase();
-          if (!q || title.includes(q)) {
-            item.style.display = "flex";
-            visible++;
-          } else {
-            item.style.display = "none";
-          }
+          const genre = (item.querySelector(".genre-tag")?.textContent || "").toLowerCase();
+          const itemRegion = item.getAttribute("data-region") || "";
+          const matchesQuery = !q || title.includes(q) || genre.includes(q);
+          const matchesRegion = currentRegion === "ALL" || itemRegion === currentRegion;
+          return matchesQuery && matchesRegion;
         });
 
-        gameCount.textContent = t.gamesCount(visible);
+        const startIndex = isFiltered ? 0 : (currentPage - 1) * GAMES_PER_PAGE;
+        const endIndex = isFiltered ? matchingItems.length : startIndex + GAMES_PER_PAGE;
+
+        items.forEach((item) => {
+          item.style.display = "none";
+        });
+
+        matchingItems.slice(startIndex, endIndex).forEach((item) => {
+          item.style.display = "flex";
+        });
+
+        gameCount.textContent = t.gamesCount(matchingItems.length);
+        renderPagination(matchingItems.length, isFiltered);
       } else if (currentTab === "emulators") {
         const emuCount = document.querySelectorAll("#emulatorsSection .game-item").length;
         gameCount.textContent = t.emuCount(emuCount);
@@ -1073,8 +2295,20 @@
       tabGuides.textContent = t.tabGuides;
       searchInput.placeholder = t.searchPlaceholder;
 
+      document.getElementById("filterAll").textContent = t.filterAll;
+      document.getElementById("filterUsa").textContent = t.filterUsa;
+      document.getElementById("filterEur").textContent = t.filterEur;
+      document.getElementById("extractTip").textContent = t.extractTip;
+      scrollTopBtn.textContent = t.scrollTop;
+
       document.querySelectorAll("#gamesSection .dl-btn").forEach((btn) => {
         btn.textContent = t.gameDl;
+      });
+
+      document.querySelectorAll("#gamesSection .copy-link-btn").forEach((btn) => {
+        if (!btn.classList.contains("copied")) {
+          btn.textContent = t.copyLink;
+        }
       });
 
       document.getElementById("emuDesc1").textContent = t.emuDesc1;
@@ -1094,12 +2328,59 @@
       document.getElementById("guideDesc2").textContent = t.guideDesc2;
       document.getElementById("guideBtn2").textContent = t.watchVideo;
 
+      document.getElementById("faqHeading").textContent = t.faqHeading;
+      document.getElementById("faqQ1").textContent = t.faqQ1;
+      document.getElementById("faqA1").textContent = t.faqA1;
+      document.getElementById("faqQ2").textContent = t.faqQ2;
+      document.getElementById("faqA2").textContent = t.faqA2;
+      document.getElementById("faqQ3").textContent = t.faqQ3;
+      document.getElementById("faqA3").textContent = t.faqA3;
+
       thanksHeading.textContent = t.thanksHeading;
       thanksCredits.textContent = t.thanksCredits;
       closeThanksBtn.textContent = t.closeThanks;
 
       updateBadgeAndFilter();
     }
+
+    document.querySelectorAll("#gamesSection .copy-link-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".game-item");
+        const link = card ? card.querySelector(".dl-btn")?.getAttribute("href") : "";
+        if (!link) return;
+
+        const finishCopy = () => {
+          const t = translations[currentLang];
+          btn.textContent = t.copiedLink;
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = translations[currentLang].copyLink;
+          }, 1500);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(link).then(finishCopy).catch(() => {
+            finishCopy();
+          });
+        } else {
+          finishCopy();
+        }
+      });
+    });
+
+    regionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentRegion = btn.getAttribute("data-region") || "ALL";
+        currentPage = 1;
+        regionButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        updateBadgeAndFilter();
+      });
+    });
+
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     document.querySelectorAll("#gamesSection .dl-btn, #emulatorsSection .dl-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1153,10 +2434,14 @@
       updateBadgeAndFilter();
     });
 
-    searchInput.addEventListener("input", updateBadgeAndFilter);
+    searchInput.addEventListener("input", () => {
+      currentPage = 1;
+      updateBadgeAndFilter();
+    });
 
     applyLanguage("en");
   </script>
 
 </body>
 </html>
+
