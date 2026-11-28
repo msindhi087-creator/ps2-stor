@@ -8,6 +8,37 @@
   <meta name="keywords" content="ps2 iso, ps2 games download, download ps2 iso, aethersx2, ps2 bios, playstation 2 iso, imran lashari ps2" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://msindhi087-creator.github.io/ps2-stor/" />
+
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="xOzdW2LqPdyiSEj66" />
+
+  <!-- GoatCounter Tracking (Invisible to Visitors) -->
+  <script
+    data-goatcounter="https://msindhi087.goatcounter.com/count"
+    async
+    src="//gc.zgo.at/count.js"
+  ></script>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (!link || !link.href) return;
+
+      var url = link.href.toLowerCase();
+      var isDownload =
+        link.hasAttribute('download') ||
+        /\.(iso|chd|cso|zip|rar|7z|apk|exe|pkg|bin|img)(\?|#|$)/i.test(url);
+
+      if (isDownload && window.goatcounter && typeof window.goatcounter.count === 'function') {
+        var fileName = decodeURIComponent(url.split('/').pop().split('?')[0]) || 'download';
+        window.goatcounter.count({
+          path: 'download/' + fileName,
+          title: 'Download: ' + fileName,
+          event: true
+        });
+      }
+    });
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -237,39 +268,6 @@
 
     .sound-trigger-btn:active {
       filter: brightness(1.15);
-    }
-
-    .stats-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .stat-card {
-      background: linear-gradient(155deg, rgba(34, 17, 59, 0.94) 0%, rgba(15, 9, 28, 0.96) 100%);
-      border: 1px solid rgba(232, 121, 249, 0.38);
-      border-radius: 12px;
-      padding: 9px 10px;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: #e9d5ff;
-      margin-bottom: 2px;
-    }
-
-    .stat-value {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fde68a;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    .stat-value.downloads {
-      color: #f5d0fe;
     }
 
     .tabs-bar {
@@ -674,17 +672,6 @@
         <button type="button" class="sound-trigger-btn" id="soundTriggerBtn">
           🔊 Welcome Sound
         </button>
-      </div>
-
-      <div class="stats-bar" aria-label="Site Statistics">
-        <div class="stat-card">
-          <div class="stat-label" id="visitsLabel">Total Visits</div>
-          <div class="stat-value" id="visitsCount">...</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label" id="downloadsLabel">Total Downloads</div>
-          <div class="stat-value downloads" id="downloadsCount">...</div>
-        </div>
       </div>
 
       <div class="tabs-bar">
@@ -1937,7 +1924,6 @@
 
   <script>
     const GAMES_PER_PAGE = 10;
-    const STATS_NAMESPACE = "imran-lashari-ps2-store-v1";
 
     const translations = {
       en: {
@@ -1952,8 +1938,6 @@
         soundBtn: "🔊 Welcome Sound",
         soundPlaying: "⏸ Stop Sound",
         soundError: "⚠️ Audio file error",
-        visitsLabel: "Total Visits",
-        downloadsLabel: "Total Downloads",
         tabGames: "Games",
         tabEmulators: "Emulators",
         tabGuides: "Guides",
@@ -2007,8 +1991,6 @@
         soundBtn: "🔊 صوت الترحيب",
         soundPlaying: "⏸ إيقاف الصوت",
         soundError: "⚠️ خطأ في ملف الصوت",
-        visitsLabel: "عدد الزوار",
-        downloadsLabel: "عدد التحميلات",
         tabGames: "قسم الألعاب",
         tabEmulators: "قسم المحاكيات",
         tabGuides: "قسم الشروحات",
@@ -2068,11 +2050,6 @@
     const loaderTimer = document.getElementById("loaderTimer");
     const loaderSub = document.getElementById("loaderSub");
 
-    const visitsLabel = document.getElementById("visitsLabel");
-    const downloadsLabel = document.getElementById("downloadsLabel");
-    const visitsCountEl = document.getElementById("visitsCount");
-    const downloadsCountEl = document.getElementById("downloadsCount");
-
     const btnLangEn = document.getElementById("btnLangEn");
     const btnLangAr = document.getElementById("btnLangAr");
     const headerSubtitle = document.getElementById("headerSubtitle");
@@ -2096,39 +2073,6 @@
     const thanksHeading = document.getElementById("thanksHeading");
     const thanksCredits = document.getElementById("thanksCredits");
     const closeThanksBtn = document.getElementById("closeThanksBtn");
-
-    async function updateCounter(key, increment = true) {
-      const endpoint = increment
-        ? `https://api.counterapi.dev/v1/${STATS_NAMESPACE}/${key}/up`
-        : `https://api.counterapi.dev/v1/${STATS_NAMESPACE}/${key}`;
-
-      try {
-        const res = await fetch(endpoint);
-        if (!res.ok) throw new Error("Counter request failed");
-        const data = await res.json();
-        return typeof data.count === "number" ? data.count : 0;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function initSiteStats() {
-      const alreadyVisited = sessionStorage.getItem("ps2_store_visited");
-      const visits = await updateCounter("visits", !alreadyVisited);
-      if (visits !== null) {
-        sessionStorage.setItem("ps2_store_visited", "1");
-        if (visitsCountEl) visitsCountEl.textContent = visits.toLocaleString();
-      } else if (visitsCountEl) {
-        visitsCountEl.textContent = "0";
-      }
-
-      const downloads = await updateCounter("downloads", false);
-      if (downloads !== null && downloadsCountEl) {
-        downloadsCountEl.textContent = downloads.toLocaleString();
-      } else if (downloadsCountEl) {
-        downloadsCountEl.textContent = "0";
-      }
-    }
 
     function updateAudioButtons() {
       const t = translations[currentLang];
@@ -2376,8 +2320,6 @@
       renderTimerText();
 
       headerSubtitle.textContent = t.headerSubtitle;
-      visitsLabel.textContent = t.visitsLabel;
-      downloadsLabel.textContent = t.downloadsLabel;
       updateAudioButtons();
       tabGames.textContent = t.tabGames;
       tabEmulators.textContent = t.tabEmulators;
@@ -2472,12 +2414,8 @@
     });
 
     document.querySelectorAll("#gamesSection .dl-btn, #emulatorsSection .dl-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", () => {
         thanksModal.classList.add("show");
-        const newCount = await updateCounter("downloads", true);
-        if (newCount !== null && downloadsCountEl) {
-          downloadsCountEl.textContent = newCount.toLocaleString();
-        }
       });
     });
 
@@ -2533,24 +2471,7 @@
     });
 
     applyLanguage("en");
-    initSiteStats();
   </script>
-<script data-goatcounter="https://msindhi087.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>
-  document.addEventListener("click", function (e) {
-    const dlBtn = e.target.closest("#gamesSection .dl-btn, #emulatorsSection .dl-btn");
-    if (!dlBtn) return;
-    const card = dlBtn.closest(".game-item");
-    const gameName = card?.querySelector(".game-title")?.textContent?.trim() || "Unknown File";
-    if (window.goatcounter && typeof window.goatcounter.count === "function") {
-      window.goatcounter.count({
-        path: "download/" + encodeURIComponent(gameName),
-        title: "Download: " + gameName,
-        event: true
-      });
-    }
-  });
-</script>
 
-</body> 
+</body>
 </html>
