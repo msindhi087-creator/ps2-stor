@@ -2535,6 +2535,22 @@
     applyLanguage("en");
     initSiteStats();
   </script>
+<script data-goatcounter="https://msindhi087.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  document.addEventListener("click", function (e) {
+    const dlBtn = e.target.closest("#gamesSection .dl-btn, #emulatorsSection .dl-btn");
+    if (!dlBtn) return;
+    const card = dlBtn.closest(".game-item");
+    const gameName = card?.querySelector(".game-title")?.textContent?.trim() || "Unknown File";
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path: "download/" + encodeURIComponent(gameName),
+        title: "Download: " + gameName,
+        event: true
+      });
+    }
+  });
+</script>
 
-</body>
+</body> 
 </html>
