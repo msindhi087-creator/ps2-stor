@@ -2,11 +2,16 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PS2 ISO Games Download - Imran Lashari PS2 Store</title>
   <meta name="description" content="Download PlayStation 2 (PS2 ISO) games, AetherSX2 Android emulator, USA and Europe BIOS files, and step-by-step setup guides." />
   <meta name="keywords" content="ps2 iso, ps2 games download, download ps2 iso, aethersx2, ps2 bios, playstation 2 iso, imran lashari ps2" />
   <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1e0f36" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PS2 ISO Games Download - Imran Lashari PS2 Store" />
+  <meta property="og:description" content="74 PlayStation 2 (PS2 ISO) games library, AetherSX2 emulator, USA & Europe BIOS files, and setup guides." />
+  <meta property="og:url" content="https://msindhi087-creator.github.io/ps2-stor/" />
   <link rel="canonical" href="https://msindhi087-creator.github.io/ps2-stor/" />
 
   <!-- Google Search Console Verification -->
@@ -298,7 +303,15 @@
       box-shadow: 0 4px 12px rgba(192, 38, 211, 0.35);
     }
 
+    .search-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
     .search-box {
+      flex: 1;
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
@@ -308,11 +321,28 @@
       font-size: 13px;
       outline: none;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-      margin-bottom: 10px;
     }
 
     .search-box:focus {
       border-color: #fbbf24;
+    }
+
+    .clear-search-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(34, 17, 59, 0.95);
+      color: #fde68a;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-block;
     }
 
     .region-filter-bar {
@@ -340,6 +370,25 @@
       border-color: #fbbf24;
     }
 
+    .quick-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .quick-step-pill {
+      background: rgba(23, 12, 42, 0.92);
+      border: 1px solid rgba(232, 121, 249, 0.3);
+      color: #f5d0fe;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 7px 6px;
+      border-radius: 10px;
+      text-align: center;
+      line-height: 1.35;
+    }
+
     .tip-banner {
       background: rgba(251, 191, 36, 0.1);
       border: 1px solid rgba(251, 191, 36, 0.35);
@@ -347,9 +396,43 @@
       font-size: 11px;
       padding: 8px 12px;
       border-radius: 11px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: center;
       line-height: 1.55;
+    }
+
+    .request-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .request-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      background: rgba(23, 12, 42, 0.92);
+      color: #ffffff;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .request-input:focus {
+      border-color: #fbbf24;
+    }
+
+    .request-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(135deg, rgba(192, 38, 211, 0.35) 0%, rgba(126, 34, 206, 0.5) 100%);
+      color: #fde68a;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .game-item {
@@ -387,6 +470,27 @@
       font-weight: bold;
       padding: 2px 9px;
       border-radius: 8px;
+    }
+
+    .hot-tag {
+      background-color: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fda4af;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .size-tag {
+      background-color: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 8px;
+      direction: ltr;
     }
 
     .region-tag {
@@ -459,8 +563,9 @@
       filter: brightness(1.1);
     }
 
-    .copy-link-btn {
-      padding: 6px 12px;
+    .copy-link-btn,
+    .report-link-btn {
+      padding: 6px 11px;
       border-radius: 9px;
       border: 1px solid rgba(232, 121, 249, 0.45);
       background: rgba(23, 12, 42, 0.95);
@@ -474,6 +579,11 @@
     .copy-link-btn.copied {
       border-color: #fbbf24;
       color: #fde68a;
+    }
+
+    .report-link-btn {
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
     }
 
     .faq-box {
@@ -621,8 +731,20 @@
     .thanks-credits {
       font-size: 12px;
       color: #f5d0fe;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
       line-height: 1.65;
+    }
+
+    .thanks-note {
+      font-size: 11px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+      word-break: break-word;
     }
 
     .close-thanks-btn {
@@ -681,12 +803,15 @@
       </div>
 
       <div id="gamesSection">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-box"
-          placeholder="Search for a PS2 ISO game (e.g. God of War, Black, Silent Hill)..."
-        />
+        <div class="search-row">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search for a PS2 ISO game (e.g. God of War, Black, Silent Hill)..."
+          />
+          <button type="button" class="clear-search-btn" id="clearSearchBtn">Clear</button>
+        </div>
 
         <div class="region-filter-bar" role="group" aria-label="Region Filter">
           <button type="button" class="region-filter-btn active" data-region="ALL" id="filterAll">All Regions</button>
@@ -694,90 +819,122 @@
           <button type="button" class="region-filter-btn" data-region="EUR" id="filterEur">EUR</button>
         </div>
 
+        <div class="quick-steps-bar">
+          <div class="quick-step-pill" id="stepPill1">1. Download ZIP</div>
+          <div class="quick-step-pill" id="stepPill2">2. Extract ISO</div>
+          <div class="quick-step-pill" id="stepPill3">3. Play AetherSX2</div>
+        </div>
+
         <div class="tip-banner" id="extractTip">
-          Tip: Extract downloaded .zip files first to get the PS2 ISO before loading in AetherSX2. Some external links may expire over time.
+          Tip: All files are compressed (.zip). Extract first to get the PS2 ISO before loading in AetherSX2. Keep free storage space ready.
+        </div>
+
+        <div class="request-bar">
+          <input
+            type="text"
+            id="requestGameInput"
+            class="request-input"
+            placeholder="Missing a game? Type PS2 game name..."
+          />
+          <button type="button" class="request-btn" id="requestGameBtn">Request Game</button>
         </div>
 
         <div id="gamesContainer" style="display: flex; flex-direction: column; gap: 12px;">
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.6 GB" data-hot="1">
             <div class="item-top">
               <span class="game-num">#01</span>
               <div class="badges-right">
+                <span class="hot-tag">Popular</span>
+                <span class="size-tag">~3.6 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">God of War II (USA)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/God%20of%20War%20II%20(USA).zip?e=1795909535&s=chgUG2cEcIvKWOjG4OUuVq4SxQPPMHgw1b97n_ppBf0" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/God%20of%20War%20II%20(USA).zip?e=1796038024&s=XzY3BqSRV_O2isg1rKyRjrT8PSbToRB04Kqu3VNuUJE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.8 GB">
             <div class="item-top">
               <span class="game-num">#02</span>
               <div class="badges-right">
+                <span class="size-tag">~2.8 GB • ZIP</span>
                 <span class="genre-tag">Racing</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">Downhill Domination (USA)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/Downhill%20Domination%20(USA).zip?e=1795909591&s=ubK3C5330-Zv6ubLJNrmbtrW_0gGBlY53IggWwlmJQM" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/Downhill%20Domination%20(USA).zip?e=1796038071&s=LEyNYY4xEYw1QXHyMtthl_8BVRLmNXDxV-EA9NsHMFY" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.5 GB" data-hot="1">
             <div class="item-top">
               <span class="game-num">#03</span>
               <div class="badges-right">
+                <span class="hot-tag">Popular</span>
+                <span class="size-tag">~2.5 GB • ZIP</span>
                 <span class="genre-tag">Racing</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">Need for Speed - Underground 2 (USA)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Underground%202%20(USA).zip?e=1795909751&s=7ZeGtTqHpsJRZbFLstvqhPSuHoH8KLYHtM6wedZdzZA" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Underground%202%20(USA).zip?e=1796038121&s=dgFYatd9vIQ3-zO33rPrnZ3cHuSd9DgZDGKksbJBIqg" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.4 GB" data-hot="1">
             <div class="item-top">
               <span class="game-num">#04</span>
               <div class="badges-right">
+                <span class="hot-tag">Popular</span>
+                <span class="size-tag">~3.4 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">Resident Evil 4 (USA)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/Resident%20Evil%204%20(USA).zip?e=1795909780&s=8LF3IQa94MvPmFJDCtClMGF_vodaxtAdCsAcM0WUUCo" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/Resident%20Evil%204%20(USA).zip?e=1796038162&s=rm0MoJ0wBiVGFupgRbZjoLwu8WHxDjqyA1x1cuTnE7Y" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.1 GB" data-hot="1">
             <div class="item-top">
               <span class="game-num">#05</span>
               <div class="badges-right">
+                <span class="hot-tag">Popular</span>
+                <span class="size-tag">~3.1 GB • ZIP</span>
                 <span class="genre-tag">Wrestling</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">WWE SmackDown Here Comes the Pain (USA)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20Here%20Comes%20the%20Pain%20(USA).zip?e=1795909823&s=uPAV2sA4_EPGjLVwSwAl28ZOBCcLj3eqfgegKdKqQ2Y" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20Here%20Comes%20the%20Pain%20(USA).zip?e=1796038215&s=IIIUIIcIRRKsm8cSSp9WxydAVAK1ruKTYYUHVXLWIkw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.7 GB" data-hot="1">
             <div class="item-top">
               <span class="game-num">#06</span>
               <div class="badges-right">
+                <span class="hot-tag">Popular</span>
+                <span class="size-tag">~2.7 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -786,28 +943,33 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Black%20(USA).zip?e=1795909860&s=By_EFL33ymIq8Ge5_uAep1IUztjkN6aDSUoHMpG3TjI" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.3 GB" data-hot="1">
             <div class="item-top">
               <span class="game-num">#07</span>
               <div class="badges-right">
+                <span class="hot-tag">Popular</span>
+                <span class="size-tag">~3.3 GB • ZIP</span>
                 <span class="genre-tag">Racing</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">Need for Speed - Most Wanted - Black Edition (USA)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Most%20Wanted%20-%20Black%20Edition%20(USA).zip?e=1795909905&s=W5GMsM44VsNG9I67SgrbREhOwA8Zn4tCKd23UF3-J9Y" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Most%20Wanted%20(USA)%20(v2.00).zip?e=1796039554&s=YcRTHQ4CHfbDxXRAPl1VV6tF75hce5Y89BN53qn_GAE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.4 GB">
             <div class="item-top">
               <span class="game-num">#08</span>
               <div class="badges-right">
+                <span class="size-tag">~1.4 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -816,28 +978,32 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/God%20Hand%20(USA).zip?e=1795909935&s=YYH8OuXD03E-39Ea2Xkl1Iv0a-2dem2bE76aHaYo5OQ" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.9 GB">
             <div class="item-top">
               <span class="game-num">#09</span>
               <div class="badges-right">
+                <span class="size-tag">~2.9 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">Mortal Kombat - Shaolin Monks (USA)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/Mortal%20Kombat%20-%20Shaolin%20Monks%20(USA).zip?e=1795909972&s=VKtqU210JZXxUSQN8bsYwwRI-2xnzc-TiDWQLAGTe-w" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/Mortal%20Kombat%20-%20Shaolin%20Monks%20(USA).zip?e=1796039626&s=RQjgaONxzyPeWaR9CSwhCtiX8h6Ld66okMaG58w_O4Y" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="EUR">
+          <div class="game-item" data-region="EUR" data-size="2.6 GB">
             <div class="item-top">
               <span class="game-num">#10</span>
               <div class="badges-right">
+                <span class="size-tag">~2.6 GB • ZIP</span>
                 <span class="genre-tag">Fighting</span>
                 <span class="region-tag">PS2 ISO • EUR</span>
               </div>
@@ -846,28 +1012,32 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Naruto%20Shippuden%20-%20Ultimate%20Ninja%205%20(Europe)%20(EnFrDeEsIt).zip?e=1795910003&s=kipk2qBGRcIMd7C-wKqiuFE5Xlx-VG9YGBCUQNGbPIM" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.8 GB">
             <div class="item-top">
               <span class="game-num">#11</span>
               <div class="badges-right">
+                <span class="size-tag">~3.8 GB • ZIP</span>
                 <span class="genre-tag">Racing</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
             </div>
             <div class="game-title">Gran Turismo 4</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/Gran%20Turismo%204%20(USA)%20(v2.00).zip?e=1795935387&s=PbSvXkbwNMbzkM7QfrsiAUbCy44oFyKdWhlj2Mv8Ssg" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/Gran%20Turismo%204%20(USA)%20(v2.00).zip?e=1796038263&s=gTJQvyidpvmQU9pPisDmDHCuxj3Q9k9isF4C0kmFq3s" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.8 GB">
             <div class="item-top">
               <span class="game-num">#12</span>
               <div class="badges-right">
+                <span class="size-tag">~2.8 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -876,13 +1046,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Warriors%20The%20(USA)%20(EnFrDeEsIt).zip?e=1795953632&s=Wl1ABRtBUWzwdmfqNx2Te0MzWK9VA5c0triN1gZhyrU" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.2 GB">
             <div class="item-top">
               <span class="game-num">#13</span>
               <div class="badges-right">
+                <span class="size-tag">~2.2 GB • ZIP</span>
                 <span class="genre-tag">Fighting</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -891,13 +1063,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Urban%20Reign%20(USA).zip?e=1795953685&s=hPJ1XEe9GHlD70h44ZumeZ2v4yuieKg_zqaCszyA9AY" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.2 GB">
             <div class="item-top">
               <span class="game-num">#14</span>
               <div class="badges-right">
+                <span class="size-tag">~3.2 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -906,13 +1080,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Hitman%20-%20Blood%20Money%20(USA).zip?e=1795953735&s=brYHMH-llfVdhT2oyTP27KlI0-UEEYPNkxcxjgkMcQw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.9 GB">
             <div class="item-top">
               <span class="game-num">#15</span>
               <div class="badges-right">
+                <span class="size-tag">~1.9 GB • ZIP</span>
                 <span class="genre-tag">Racing</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -921,13 +1097,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Need%20for%20Speed%20-%20Underground%20(USA).zip?e=1795953767&s=FVZXYCOrFRKaNIUeObQv_Va51A9j5Cv0CbqtCu4_7qE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.3 GB">
             <div class="item-top">
               <span class="game-num">#16</span>
               <div class="badges-right">
+                <span class="size-tag">~1.3 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -936,13 +1114,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Grand%20Theft%20Auto%20III%20(USA).zip?e=1795953805&s=7AZetwGgZXX10F_QXJRN-8GOc362usjWOM4Gy1nfU6I" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="EUR">
+          <div class="game-item" data-region="EUR" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#17</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Sports</span>
                 <span class="region-tag">PS2 ISO • EUR</span>
               </div>
@@ -951,13 +1131,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/FIFA%2014%20(Europe)%20(EnEsPtPl).zip?e=1795953840&s=BRPGU8o2SgDzsKllwbf_r5L3462kpKgkQzwUHrX1d5w" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.1 GB">
             <div class="item-top">
               <span class="game-num">#18</span>
               <div class="badges-right">
+                <span class="size-tag">~2.1 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -966,13 +1148,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/LEGO%20Batman%20-%20The%20Videogame%20(USA).zip?e=1795953878&s=sfeptVM-4wPc1sYBp4HsAjJ8zYtniMt1tKJcYAprXFw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.5 GB">
             <div class="item-top">
               <span class="game-num">#19</span>
               <div class="badges-right">
+                <span class="size-tag">~2.5 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -981,13 +1165,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Jet%20Li%20-%20Rise%20to%20Honor%20(USA)%20(EnZh).zip?e=1795953907&s=-Rq9zkxNqmYXI6yI-WY2NAbVx9z2N06u8O2nMeSXyKg" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.6 GB">
             <div class="item-top">
               <span class="game-num">#20</span>
               <div class="badges-right">
+                <span class="size-tag">~1.6 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -996,13 +1182,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Ben%2010%20-%20Protector%20of%20Earth%20(USA).zip?e=1795953965&s=6x3byk_XZeTMH1gx-VoHuVXHpVQjgL0ItLu_3t9xF6g" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.7 GB">
             <div class="item-top">
               <span class="game-num">#21</span>
               <div class="badges-right">
+                <span class="size-tag">~2.7 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1011,13 +1199,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Prince%20of%20Persia%20-%20Warrior%20Within%20(USA)%20(EnFrEs).zip?e=1795954002&s=Nms7s3EGohzxoCI6WLKH8TRmGZ3XjD6uh2EjTEPC2bg" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="EUR">
+          <div class="game-item" data-region="EUR" data-size="3.1 GB">
             <div class="item-top">
               <span class="game-num">#22</span>
               <div class="badges-right">
+                <span class="size-tag">~3.1 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • EUR</span>
               </div>
@@ -1026,13 +1216,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%202%20-%20Directors%20Cut%20(Europe)%20(EnFrDeEsIt).zip?e=1795954121&s=F-SQijuM5WFzbBSRI7MZSCgl_TeIUMD6LEtxoxLbdQg" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.3 GB">
             <div class="item-top">
               <span class="game-num">#23</span>
               <div class="badges-right">
+                <span class="size-tag">~2.3 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1041,13 +1233,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Ratchet%20%20Clank%20(USA)%20(EnFrDeEsIt).zip?e=1795955002&s=rRGpYJ8QxaBYDYlrS2LPhvlfWLk0O7o7J3J_8bD8YK4" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.5 GB">
             <div class="item-top">
               <span class="game-num">#24</span>
               <div class="badges-right">
+                <span class="size-tag">~2.5 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1056,28 +1250,32 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%203%20(USA)%20(EnJaFrDeEsItKo).zip?e=1795955048&s=YOwKgPRIclrBJNGKO6tddX-Z-kdtH1u1_D7GONO9uXE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="EUR">
+          <div class="game-item" data-region="EUR" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#25</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • EUR</span>
               </div>
             </div>
             <div class="game-title">Crash of the Titans (Europe Australia) (EnFrEsItNl)</div>
             <div class="card-actions">
-              <a href="https://sto.romsfast.com/PS2-Redump/Crash%20of%20the%20Titans%20(Europe%20Australia)%20(EnFrEsItNl).zip?e=1795955348&s=A-UDaFDGicRV8ftxOZ9lmhj1DgDNahzO3tXWzCkhvd0" download class="dl-btn">Direct Download</a>
+              <a href="https://sto.romsfast.com/PS2-Redump/Crash%20of%20the%20Titans%20(USA).zip?e=1796039669&s=Qe9kNNiH-flLlwWwwI_mx9DkOx-_z-IR6cEs63tieUM" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.6 GB">
             <div class="item-top">
               <span class="game-num">#26</span>
               <div class="badges-right">
+                <span class="size-tag">~2.6 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1086,13 +1284,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Alone%20in%20the%20Dark%20(USA).zip?e=1795984584&s=PPGWk4dWXZ5_-7_SzNoBSTIKaswEhlH8u5W0y_a-DCY" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.1 GB">
             <div class="item-top">
               <span class="game-num">#27</span>
               <div class="badges-right">
+                <span class="size-tag">~3.1 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1101,13 +1301,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Killzone%20(USA).zip?e=1795984518&s=85f_7s940nugJpOBUXni4EQvbpvxO4-IKTDeeCTwgag" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.9 GB">
             <div class="item-top">
               <span class="game-num">#28</span>
               <div class="badges-right">
+                <span class="size-tag">~2.9 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1116,13 +1318,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Just%20Cause%20(USA)%20(EnFrEs).zip?e=1795984404&s=VdOtjjsxl2Xp-Xx5dRMlP8GDaUmWknt9uDibte6Sf5Y" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.2 GB">
             <div class="item-top">
               <span class="game-num">#29</span>
               <div class="badges-right">
+                <span class="size-tag">~2.2 GB • ZIP</span>
                 <span class="genre-tag">Racing</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1131,13 +1335,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Midnight%20Club%20II%20(USA).zip?e=1795984337&s=HFkGCNbpwUbGEVLoLSdkxGuzY4k63qWtrLUBsYc5vMY" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#30</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1146,13 +1352,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/25%20to%20Life%20(USA).zip?e=1795984315&s=jR0gHUGNIVUTQzxZck6qnXuxSSoN4d2k8yh34rhhRLo" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.7 GB">
             <div class="item-top">
               <span class="game-num">#31</span>
               <div class="badges-right">
+                <span class="size-tag">~2.7 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1161,13 +1369,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%20-%20Shattered%20Memories%20(USA)%20(EnFrEs).zip?e=1795984272&s=MgMDME70xzuBkEWw0BJ1EjDQw-HRQe0bhgnzhdzBGZo" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.5 GB">
             <div class="item-top">
               <span class="game-num">#32</span>
               <div class="badges-right">
+                <span class="size-tag">~2.5 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1176,13 +1386,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Spider-Man%20-%20Web%20of%20Shadows%20-%20Amazing%20Allies%20Edition%20(USA).zip?e=1795984244&s=PiCSnLyWm2OObMSThVGc3CMUMEsvHNFSryUTCcJfre0" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.1 GB">
             <div class="item-top">
               <span class="game-num">#33</span>
               <div class="badges-right">
+                <span class="size-tag">~2.1 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1191,13 +1403,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/X-Men%20Legends%20(USA).zip?e=1795984195&s=063GB0RSyM7mlk7D9x3V06zp-r0drLMbmHdaCpNKt9U" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.6 GB">
             <div class="item-top">
               <span class="game-num">#34</span>
               <div class="badges-right">
+                <span class="size-tag">~2.6 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1206,13 +1420,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/007%20-%20From%20Russia%20with%20Love%20(USA).zip?e=1795984140&s=r_tfvf1R3G6A6Rc5wG-SSUbyngcpqzx9hR82Qo3DSTs" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.8 GB">
             <div class="item-top">
               <span class="game-num">#35</span>
               <div class="badges-right">
+                <span class="size-tag">~1.8 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1221,13 +1437,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Rayman%203%20-%20Hoodlum%20Havoc%20(USA)%20(EnFrDeEsIt).zip?e=1795984080&s=9RwetfaZfwKPseV9lYHJR3BoiXm4_q9jedb_mljUsao" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.3 GB">
             <div class="item-top">
               <span class="game-num">#36</span>
               <div class="badges-right">
+                <span class="size-tag">~2.3 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1236,13 +1454,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Evil%20Dead%20-%20Regeneration%20(USA).zip?e=1795984045&s=4Cs9QQ1UaQ5uvG6IwuAZyfrnuiWO4C83-pJce1W0ZUc" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.9 GB">
             <div class="item-top">
               <span class="game-num">#37</span>
               <div class="badges-right">
+                <span class="size-tag">~2.9 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1251,13 +1471,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Driv3r%20(USA)%20(EnFrEs).zip?e=1795983778&s=qKQqadhPbquV_AXLJ7HTsNArtLqJi1crlIOVTZYcubo" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#38</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1266,13 +1488,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Harry%20Potter%20and%20the%20Order%20of%20the%20Phoenix%20(USA).zip?e=1795983718&s=UYwcYV2L3r4bNYvnq6SoBlT5oNY_e7hvhSc-LyrXttg" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.2 GB">
             <div class="item-top">
               <span class="game-num">#39</span>
               <div class="badges-right">
+                <span class="size-tag">~2.2 GB • ZIP</span>
                 <span class="genre-tag">Wrestling</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1281,13 +1505,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20Shut%20Your%20Mouth%20(USA).zip?e=1795983663&s=O4fUmgr_vST51530CMTRCknTzFEFEY3OwICiibD5p40" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.7 GB">
             <div class="item-top">
               <span class="game-num">#40</span>
               <div class="badges-right">
+                <span class="size-tag">~2.7 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1296,13 +1522,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/007%20-%20Everything%20or%20Nothing%20(USA).zip?e=1795983627&s=3p-L94pNdltRNqe06YbqYp5-0gBDrllFQVKTApZQSww" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.8 GB">
             <div class="item-top">
               <span class="game-num">#41</span>
               <div class="badges-right">
+                <span class="size-tag">~2.8 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1311,13 +1539,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/True%20Crime%20-%20Streets%20of%20LA%20(USA).zip?e=1795983588&s=JB-KS_IgS6k2-MA5ICo5qljABB5uNvEAt1tKu3tnNNw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.5 GB">
             <div class="item-top">
               <span class="game-num">#42</span>
               <div class="badges-right">
+                <span class="size-tag">~2.5 GB • ZIP</span>
                 <span class="genre-tag">Sports</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1326,13 +1556,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/NBA%202K12%20(USA).zip?e=1795983555&s=Tt7rXXV_kH8dLwx1jaYA6LaQS3b8R77G36aA9lx4zCo" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.6 GB">
             <div class="item-top">
               <span class="game-num">#43</span>
               <div class="badges-right">
+                <span class="size-tag">~2.6 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1341,13 +1573,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Hitman%20-%20Contracts%20(USA).zip?e=1795983523&s=hGYuCmBQ8YDQ-QRiYdvDbPrrgy-JKCIh4amEFuo86r4" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.2 GB">
             <div class="item-top">
               <span class="game-num">#44</span>
               <div class="badges-right">
+                <span class="size-tag">~2.2 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1356,13 +1590,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Justice%20League%20Heroes%20(USA).zip?e=1795983494&s=Uf2En4nEn7CUhJCIRRadshgc65fuy80yXyXkMuBqMLY" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.9 GB">
             <div class="item-top">
               <span class="game-num">#45</span>
               <div class="badges-right">
+                <span class="size-tag">~2.9 GB • ZIP</span>
                 <span class="genre-tag">Wrestling</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1371,13 +1607,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20vs.%20Raw%202006%20(USA).zip?e=1795983463&s=463Zu4xexpF3H9jbuF1duVoa7NoqK10I2uJ-YVaj-a4" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.0 GB">
             <div class="item-top">
               <span class="game-num">#46</span>
               <div class="badges-right">
+                <span class="size-tag">~3.0 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1386,13 +1624,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Lara%20Croft%20Tomb%20Raider%20-%20Anniversary%20(USA).zip?e=1795983411&s=NlocA92HImqApLR7E19rG4AsqxdVHNY_Czctl-RoCVw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.7 GB">
             <div class="item-top">
               <span class="game-num">#47</span>
               <div class="badges-right">
+                <span class="size-tag">~2.7 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1401,13 +1641,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Star%20Wars%20-%20The%20Force%20Unleashed%20(USA)%20(EnFr).zip?e=1795983294&s=Tb5Qz3ib1iuDY3ExnQ2yUpz-GmeSNu7Cxr7wd0QzL-k" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.5 GB">
             <div class="item-top">
               <span class="game-num">#48</span>
               <div class="badges-right">
+                <span class="size-tag">~1.5 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1416,13 +1658,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Sniper%20Elite%20(USA).zip?e=1795983257&s=BOC3iZgNAtzCzl-EgocxLoSDKp4Vl5KGTCEyYmymZAY" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.8 GB">
             <div class="item-top">
               <span class="game-num">#49</span>
               <div class="badges-right">
+                <span class="size-tag">~2.8 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1431,13 +1675,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Medal%20of%20Honor%20-%20Rising%20Sun%20(USA).zip?e=1795983230&s=fLdLh7SdFZ2lhFxuFEijb9LdR3tujkL6QZunQy8KoCI" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.1 GB">
             <div class="item-top">
               <span class="game-num">#50</span>
               <div class="badges-right">
+                <span class="size-tag">~2.1 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1446,13 +1692,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/LEGO%20Star%20Wars%20II%20-%20The%20Original%20Trilogy%20(USA).zip?e=1795983198&s=vSb3UT8qDqfBkIpxuqRefCt1EzRttb40pU-Upt1V-6M" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.3 GB">
             <div class="item-top">
               <span class="game-num">#51</span>
               <div class="badges-right">
+                <span class="size-tag">~2.3 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1461,13 +1709,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Tom%20Clancys%20Splinter%20Cell%20(USA).zip?e=1795983150&s=UBn9nGy8aBy8GK_nIJov4gZ7357NonP4Ocw7WXa2B0w" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.7 GB">
             <div class="item-top">
               <span class="game-num">#52</span>
               <div class="badges-right">
+                <span class="size-tag">~1.7 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1476,13 +1726,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Twisted%20Metal%20-%20Black%20(USA).zip?e=1795983047&s=XlAzdN1J8LAfghFZtIUpdWHIGh_IyqKwtGNj6WNlZpA" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.0 GB">
             <div class="item-top">
               <span class="game-num">#53</span>
               <div class="badges-right">
+                <span class="size-tag">~2.0 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1491,13 +1743,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Van%20Helsing%20(USA).zip?e=1795983021&s=tEgatWV0T9DaWMiftsM_pkMJXy4wiUxkyIcJvAk_4AI" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.4 GB">
             <div class="item-top">
               <span class="game-num">#54</span>
               <div class="badges-right">
+                <span class="size-tag">~3.4 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1506,13 +1760,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Yakuza%202%20(USA).zip?e=1795982988&s=-K5XKDtnpVJ_om1ngaoqkISw5Uiawo_w3gYNoVKlxzw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#55</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1521,13 +1777,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/007%20-%20Nightfire%20(USA).zip?e=1795982914&s=UC4HzZ-ebIGWZmL1GnRYUhEVwny5ClUkN3VdPgQQBRI" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.5 GB">
             <div class="item-top">
               <span class="game-num">#56</span>
               <div class="badges-right">
+                <span class="size-tag">~2.5 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1536,13 +1794,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Resident%20Evil%20-%20Outbreak%20-%20File%202%20(USA).zip?e=1795982885&s=WsU1OMN6iOqCRzprNb2udGhPDP6_4nW2AhflDd1qGsM" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.6 GB">
             <div class="item-top">
               <span class="game-num">#57</span>
               <div class="badges-right">
+                <span class="size-tag">~2.6 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1551,13 +1811,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/50%20Cent%20-%20Bulletproof%20(USA).zip?e=1795982846&s=hikiNu0hjaRvWyTM-X0-i28aKNBBOL1MBVJu2QGb7Cw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.7 GB">
             <div class="item-top">
               <span class="game-num">#58</span>
               <div class="badges-right">
+                <span class="size-tag">~1.7 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1566,13 +1828,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Disney-Pixar%20Toy%20Story%203%20(USA)%20(EnFrEs).zip?e=1795982810&s=X_kNVy3Wp9T9Qc8cQPTdjYSnPVQOw9naqTRnFJbsaZ0" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#59</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1581,13 +1845,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%204%20-%20The%20Room%20(USA)%20(EnJa).zip?e=1795982784&s=6kYoa9e1glE_BNcRsstGZD545zXyxV9YSQIrNk2w-Qg" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.2 GB">
             <div class="item-top">
               <span class="game-num">#60</span>
               <div class="badges-right">
+                <span class="size-tag">~2.2 GB • ZIP</span>
                 <span class="genre-tag">Horror</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1596,13 +1862,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Silent%20Hill%20Origins%20(USA)%20(EnFrDeEsIt).zip?e=1795982745&s=65AgedIQFKapoUW6b2hisngFTzWJKSzMm8Y8ILbwyAE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.8 GB">
             <div class="item-top">
               <span class="game-num">#61</span>
               <div class="badges-right">
+                <span class="size-tag">~2.8 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1611,13 +1879,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Manhunt%202%20(USA).zip?e=1795982712&s=hQUnqRG4LTRwn1fg2Q4FElVmpfq5Z4GdPpKHEkBsJsE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="3.1 GB">
             <div class="item-top">
               <span class="game-num">#62</span>
               <div class="badges-right">
+                <span class="size-tag">~3.1 GB • ZIP</span>
                 <span class="genre-tag">Wrestling</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1626,13 +1896,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/WWE%20SmackDown%20vs.%20Raw%202007%20(USA)%20(v1.01).zip?e=1795982688&s=WR-E4XksCU4he9ZJSBjtqwAa9C2TO0uDlZIvIgg_PBw" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.7 GB">
             <div class="item-top">
               <span class="game-num">#63</span>
               <div class="badges-right">
+                <span class="size-tag">~2.7 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1641,13 +1913,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Tomb%20Raider%20-%20Underworld%20(USA)%20(EnFrEs).zip?e=1795982655&s=HLN93rvrqI4IEPnBBk0E4ESuc5WPTKa56gJALtVmwhc" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.3 GB">
             <div class="item-top">
               <span class="game-num">#64</span>
               <div class="badges-right">
+                <span class="size-tag">~2.3 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1656,13 +1930,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Crash%20-%20Mind%20over%20Mutant%20(USA).zip?e=1795982621&s=nRjncBmmK6l-f2C7c41fu8Dhh4dskrXsot92UiA3xhE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#65</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1671,13 +1947,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Incredible%20Hulk%20The%20(USA)%20(EnFr).zip?e=1795982581&s=bq3PJTgTbJypvlZiRgeS5xWQNVxQMAVNHs32F-7OzeM" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.5 GB">
             <div class="item-top">
               <span class="game-num">#66</span>
               <div class="badges-right">
+                <span class="size-tag">~2.5 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1686,13 +1964,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Max%20Payne%202%20-%20The%20Fall%20of%20Max%20Payne%20(USA).zip?e=1795982541&s=QYW-bet4nWPCrtR-Qo0Yb8MO8UHTgPwMzKbXTk7LSrE" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.5 GB">
             <div class="item-top">
               <span class="game-num">#67</span>
               <div class="badges-right">
+                <span class="size-tag">~1.5 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1701,13 +1981,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Disney-Pixar%20The%20Incredibles%20(USA).zip?e=1795982502&s=jhaIZ51a1QxNszP-B-xDj2NqI_TZF0pdGPyaZqNX2ZM" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.6 GB">
             <div class="item-top">
               <span class="game-num">#68</span>
               <div class="badges-right">
+                <span class="size-tag">~1.6 GB • ZIP</span>
                 <span class="genre-tag">Adventure</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1716,13 +1998,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Disney-Pixar%20Ratatouille%20(USA).zip?e=1795982451&s=y0yIEVlWnTk2p-gvmNxLZ1BzVE-fkemCySG57pnoSVQ" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.6 GB">
             <div class="item-top">
               <span class="game-num">#69</span>
               <div class="badges-right">
+                <span class="size-tag">~2.6 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1731,13 +2015,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Gun%20(USA).zip?e=1795982396&s=rVqvYyHoaDGrBMUMmcbeujVXy5Wu1tiJVzCqritqBdA" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.3 GB">
             <div class="item-top">
               <span class="game-num">#70</span>
               <div class="badges-right">
+                <span class="size-tag">~2.3 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1746,13 +2032,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Transformers%20-%20The%20Game%20(USA).zip?e=1795982370&s=NajHXY8LvoyHpDjLnH-g6CaUwduJhxHcor99-afoT2Y" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="EUR">
+          <div class="game-item" data-region="EUR" data-size="1.8 GB">
             <div class="item-top">
               <span class="game-num">#71</span>
               <div class="badges-right">
+                <span class="size-tag">~1.8 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • EUR</span>
               </div>
@@ -1761,13 +2049,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Jackie%20Chan%20Adventures%20(Europe%20Australia)%20(EnFrDeEsItNlPt).zip?e=1795982296&s=K8lB-IIayQNS2sidrfWoKEB7m23Z51MgEmk3Qc_0FnA" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="1.4 GB">
             <div class="item-top">
               <span class="game-num">#72</span>
               <div class="badges-right">
+                <span class="size-tag">~1.4 GB • ZIP</span>
                 <span class="genre-tag">Shooter</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1776,13 +2066,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Max%20Payne%20(USA).zip?e=1795982251&s=MUvy0te4ZINoQ8DjjFYY5g6LE16pc9GC2lUzu_MkILc" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.4 GB">
             <div class="item-top">
               <span class="game-num">#73</span>
               <div class="badges-right">
+                <span class="size-tag">~2.4 GB • ZIP</span>
                 <span class="genre-tag">Sports</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1791,13 +2083,15 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/SSX%203%20(USA).zip?e=1795982223&s=nKsBdCwqTq_CV3t0mJco6GzKmcwL4f-N-xSaxYNfvMI" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
 
-          <div class="game-item" data-region="USA">
+          <div class="game-item" data-region="USA" data-size="2.1 GB">
             <div class="item-top">
               <span class="game-num">#74</span>
               <div class="badges-right">
+                <span class="size-tag">~2.1 GB • ZIP</span>
                 <span class="genre-tag">Action</span>
                 <span class="region-tag">PS2 ISO • USA</span>
               </div>
@@ -1806,6 +2100,7 @@
             <div class="card-actions">
               <a href="https://sto.romsfast.com/PS2-Redump/Hitman%202%20-%20Silent%20Assassin%20(USA)%20(v3.01).zip?e=1795982149&s=-lKKepsm_8TtXyfprGbiZVOdiK8ATLSj7kNZTXQTyU0" download class="dl-btn">Direct Download</a>
               <button type="button" class="copy-link-btn">Copy Link</button>
+              <button type="button" class="report-link-btn">Report Link</button>
             </div>
           </div>
         </div>
@@ -1905,7 +2200,7 @@
 
       <button type="button" class="scroll-top-btn" id="scrollTopBtn">↑ Back to Top</button>
 
-      <footer class="seo-footer">
+      <footer class="seo-footer" id="seoFooter">
         Imran Lashari PS2 Store — PlayStation 2 (PS2 ISO) Games, AetherSX2 Android Emulator &amp; BIOS Library.
       </footer>
 
@@ -1918,6 +2213,9 @@
       <div class="thanks-credits" id="thanksCredits">
         Thanks to Mohammad Haroon and Imran Lashari for sharing games on the website.
       </div>
+      <div class="thanks-note" id="thanksNote">
+        Remember to extract the .zip file first. If download fails, use Report Link.
+      </div>
       <button type="button" class="close-thanks-btn" id="closeThanksBtn">OK</button>
     </div>
   </div>
@@ -1929,6 +2227,8 @@
       en: {
         dir: "ltr",
         langAttr: "en",
+        pageTitle: "PS2 ISO Games Download - Imran Lashari PS2 Store",
+        metaDesc: "Download PlayStation 2 (PS2 ISO) games, AetherSX2 Android emulator, USA and Europe BIOS files, and step-by-step setup guides.",
         loaderSub: "Preparing PlayStation 2 (PS2 ISO) library...",
         secUnit: "s",
         readyText: "Ready...",
@@ -1941,14 +2241,23 @@
         tabGames: "Games",
         tabEmulators: "Emulators",
         tabGuides: "Guides",
-        searchPlaceholder: "Search for a PS2 ISO game (e.g. God of War, Black, Silent Hill)...",
+        searchPlaceholder: "Search game name, number, or genre (e.g. God of War, #04, Racing)...",
+        clearSearch: "Clear",
         filterAll: "All Regions",
         filterUsa: "USA",
         filterEur: "EUR",
-        extractTip: "Tip: Extract downloaded .zip files first to get the PS2 ISO before loading in AetherSX2. Some external links may expire over time.",
+        stepPill1: "1. Download ZIP",
+        stepPill2: "2. Extract ISO",
+        stepPill3: "3. Play AetherSX2",
+        extractTip: "Tip: All files are compressed (.zip). Extract first to get the PS2 ISO before loading in AetherSX2. Keep free storage space ready.",
+        requestPlaceholder: "Missing a game? Type PS2 game name...",
+        requestBtn: "Request Game",
+        hotBadge: "Popular",
         gameDl: "Direct Download",
         copyLink: "Copy Link",
         copiedLink: "Copied ✓",
+        reportLink: "Report Link",
+        reportedLink: "Report Copied ✓",
         gamesCount: (n) => `${n} Games Available`,
         emuCount: (n) => `${n} Files Available`,
         guidesCount: (n) => `${n} Guides Available`,
@@ -1956,6 +2265,7 @@
         nextPage: "Next",
         pageInfo: (page, totalPages) => `Page ${page} of ${totalPages}`,
         scrollTop: "↑ Back to Top",
+        seoFooter: "Imran Lashari PS2 Store — PlayStation 2 (PS2 ISO) Games, AetherSX2 Android Emulator & BIOS Library.",
         emuDesc1: "PlayStation 2 emulator for Android devices to run PS2 ISO games.",
         emuDesc2: "USA BIOS file required to run the emulator.",
         emuDesc3: "Europe BIOS file for running European region games.",
@@ -1977,11 +2287,14 @@
         faqA3: "Keep resolution at 1x native on mid-range phones and adjust EE Cycle Rate if needed.",
         thanksHeading: "Thank you for downloading the game!",
         thanksCredits: "Thanks to Mohammad Haroon and Imran Lashari for sharing games on the website.",
+        thanksNote: "Remember to extract the .zip file first. If download fails, use Report Link.",
         closeThanks: "OK"
       },
       ar: {
         dir: "rtl",
         langAttr: "ar",
+        pageTitle: "تحميل ألعاب PS2 ISO - متجر عمران لاشاري",
+        metaDesc: "تحميل ألعاب PlayStation 2 (PS2 ISO) ومحاكي AetherSX2 للأندرويد وملفات BIOS الأمريكية والأوروبية مع الشروحات.",
         loaderSub: "جاري تجهيز مكتبة ألعاب PlayStation 2 (PS2 ISO)...",
         secUnit: " ثانية",
         readyText: "جاهز...",
@@ -1994,14 +2307,23 @@
         tabGames: "قسم الألعاب",
         tabEmulators: "قسم المحاكيات",
         tabGuides: "قسم الشروحات",
-        searchPlaceholder: "ابحث عن لعبة PS2 ISO (مثال: God of War, Black, Silent Hill)...",
+        searchPlaceholder: "ابحث بالاسم أو الرقم أو التصنيف (مثال: God of War, #04, Racing)...",
+        clearSearch: "مسح",
         filterAll: "كل النسخ",
         filterUsa: "أمريكي (USA)",
         filterEur: "أوروبي (EUR)",
-        extractTip: "تنبيه: فك ضغط ملف (.zip) أولاً للحصول على ملف PS2 ISO قبل إضافته في المحاكي، وقد تنتهي صلاحية بعض الروابط الخارجية مع الوقت.",
+        stepPill1: "1. حمّل ملف ZIP",
+        stepPill2: "2. فك ضغط ISO",
+        stepPill3: "3. شغّل AetherSX2",
+        extractTip: "تنبيه: كل الملفات مضغوطة (.zip) وتحتاج فك ضغط للحصول على ملف PS2 ISO قبل إضافتها في المحاكي، وتأكد من توفر مساحة كافية.",
+        requestPlaceholder: "لعبة ناقصة؟ اكتب اسم لعبة PS2 المطلوبة...",
+        requestBtn: "اطلب لعبة",
+        hotBadge: "الأكثر طلباً",
         gameDl: "تحميل مباشر",
         copyLink: "نسخ الرابط",
         copiedLink: "تم النسخ ✓",
+        reportLink: "إبلاغ عن رابط",
+        reportedLink: "تم نسخ البلاغ ✓",
         gamesCount: (n) => `${n} ألعاب متوفرة`,
         emuCount: (n) => `${n} ملفات متوفرة`,
         guidesCount: (n) => `${n} شروحات متوفرة`,
@@ -2009,6 +2331,7 @@
         nextPage: "التالي",
         pageInfo: (page, totalPages) => `صفحة ${page} من ${totalPages}`,
         scrollTop: "↑ العودة للأعلى",
+        seoFooter: "متجر عمران لاشاري لألعاب PS2 — مكتبة ألعاب PlayStation 2 (PS2 ISO) ومحاكي AetherSX2 وملفات BIOS.",
         emuDesc1: "محاكي PlayStation 2 لأجهزة أندرويد لتشغيل ألعاب PS2 ISO.",
         emuDesc2: "ملف BIOS الأمريكي المطلوب لتشغيل المحاكي.",
         emuDesc3: "ملف BIOS الأوروبي لتشغيل ألعاب النسخة الأوروبية.",
@@ -2027,9 +2350,10 @@
         faqQ2: "وين أختار ملف الـ BIOS؟",
         faqA2: "افتح محاكي AetherSX2 ثم اختر ملف الـ BIOS الأمريكي أو الأوروبي بصيغة .bin الذي قمت بتحميله.",
         faqQ3: "كيف أخفف التقطيع في الألعاب الثقيلة؟",
-        faqA3: "خلّ الدقة على 1x Native في الأجهزة المتوسطة وعدّل EE Cycle Rate حسب الحاجة.",
+        faqA3: "خلّ الدقة على 1x native في الأجهزة المتوسطة وعدّل EE Cycle Rate حسب الحاجة.",
         thanksHeading: "شكراً لتحميل اللعبة!",
         thanksCredits: "شكراً لمحمد هارون وعمران لاشاري على مشاركة الألعاب في الموقع.",
+        thanksNote: "تذكر فك ضغط ملف (.zip) أولاً، وإذا لم يبدأ التحميل استخدم زر الإبلاغ عن الرابط.",
         closeThanks: "حسناً"
       }
     };
@@ -2054,6 +2378,9 @@
     const btnLangAr = document.getElementById("btnLangAr");
     const headerSubtitle = document.getElementById("headerSubtitle");
     const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const requestGameInput = document.getElementById("requestGameInput");
+    const requestGameBtn = document.getElementById("requestGameBtn");
     const regionButtons = Array.from(document.querySelectorAll(".region-filter-btn"));
     const items = Array.from(document.querySelectorAll("#gamesContainer .game-item"));
     const gameCount = document.getElementById("gameCount");
@@ -2064,6 +2391,7 @@
     const emulatorsSection = document.getElementById("emulatorsSection");
     const guidesSection = document.getElementById("guidesSection");
     const scrollTopBtn = document.getElementById("scrollTopBtn");
+    const seoFooter = document.getElementById("seoFooter");
 
     const paginationBar = document.getElementById("paginationBar");
     const paginationInfo = document.getElementById("paginationInfo");
@@ -2072,6 +2400,7 @@
     const thanksModal = document.getElementById("thanksModal");
     const thanksHeading = document.getElementById("thanksHeading");
     const thanksCredits = document.getElementById("thanksCredits");
+    const thanksNote = document.getElementById("thanksNote");
     const closeThanksBtn = document.getElementById("closeThanksBtn");
 
     function updateAudioButtons() {
@@ -2273,13 +2602,15 @@
 
       if (currentTab === "games") {
         const q = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle("visible", q.length > 0);
         const isFiltered = q.length > 0 || currentRegion !== "ALL";
 
         const matchingItems = items.filter((item) => {
           const title = item.querySelector(".game-title").textContent.toLowerCase();
+          const num = (item.querySelector(".game-num")?.textContent || "").toLowerCase();
           const genre = (item.querySelector(".genre-tag")?.textContent || "").toLowerCase();
           const itemRegion = item.getAttribute("data-region") || "";
-          const matchesQuery = !q || title.includes(q) || genre.includes(q);
+          const matchesQuery = !q || title.includes(q) || num.includes(q) || genre.includes(q);
           const matchesRegion = currentRegion === "ALL" || itemRegion === currentRegion;
           return matchesQuery && matchesRegion;
         });
@@ -2312,6 +2643,9 @@
 
       document.documentElement.lang = t.langAttr;
       document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) descMeta.setAttribute("content", t.metaDesc);
 
       btnLangEn.classList.toggle("active", lang === "en");
       btnLangAr.classList.toggle("active", lang === "ar");
@@ -2325,12 +2659,23 @@
       tabEmulators.textContent = t.tabEmulators;
       tabGuides.textContent = t.tabGuides;
       searchInput.placeholder = t.searchPlaceholder;
+      clearSearchBtn.textContent = t.clearSearch;
 
       document.getElementById("filterAll").textContent = t.filterAll;
       document.getElementById("filterUsa").textContent = t.filterUsa;
       document.getElementById("filterEur").textContent = t.filterEur;
+      document.getElementById("stepPill1").textContent = t.stepPill1;
+      document.getElementById("stepPill2").textContent = t.stepPill2;
+      document.getElementById("stepPill3").textContent = t.stepPill3;
       document.getElementById("extractTip").textContent = t.extractTip;
+      requestGameInput.placeholder = t.requestPlaceholder;
+      requestGameBtn.textContent = t.requestBtn;
       scrollTopBtn.textContent = t.scrollTop;
+      seoFooter.textContent = t.seoFooter;
+
+      document.querySelectorAll("#gamesSection .hot-tag").forEach((tag) => {
+        tag.textContent = t.hotBadge;
+      });
 
       document.querySelectorAll("#gamesSection .dl-btn").forEach((btn) => {
         btn.textContent = t.gameDl;
@@ -2339,6 +2684,12 @@
       document.querySelectorAll("#gamesSection .copy-link-btn").forEach((btn) => {
         if (!btn.classList.contains("copied")) {
           btn.textContent = t.copyLink;
+        }
+      });
+
+      document.querySelectorAll("#gamesSection .report-link-btn").forEach((btn) => {
+        if (!btn.classList.contains("copied")) {
+          btn.textContent = t.reportLink;
         }
       });
 
@@ -2369,10 +2720,44 @@
 
       thanksHeading.textContent = t.thanksHeading;
       thanksCredits.textContent = t.thanksCredits;
+      thanksNote.textContent = t.thanksNote;
       closeThanksBtn.textContent = t.closeThanks;
 
       updateBadgeAndFilter();
     }
+
+    function copyTextSafe(text, onDone) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(onDone).catch(onDone);
+      } else {
+        onDone();
+      }
+    }
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      currentPage = 1;
+      updateBadgeAndFilter();
+      searchInput.focus();
+    });
+
+    requestGameBtn.addEventListener("click", () => {
+      const gameName = requestGameInput.value.trim();
+      if (!gameName) {
+        requestGameInput.focus();
+        return;
+      }
+      const reqText = `PS2 Game Request: ${gameName}`;
+      copyTextSafe(reqText, () => {
+        thanksHeading.textContent = currentLang === "ar" ? "تم تجهيز طلب اللعبة!" : "Game Request Ready!";
+        thanksCredits.textContent = gameName;
+        thanksNote.textContent = currentLang === "ar"
+          ? "تم نسخ اسم اللعبة المطلوبة تلقائياً لإضافتها في التحديثات القادمة."
+          : "Your requested PS2 game name was copied to the clipboard for upcoming updates.";
+        thanksModal.classList.add("show");
+        requestGameInput.value = "";
+      });
+    });
 
     document.querySelectorAll("#gamesSection .copy-link-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2380,7 +2765,7 @@
         const link = card ? card.querySelector(".dl-btn")?.getAttribute("href") : "";
         if (!link) return;
 
-        const finishCopy = () => {
+        copyTextSafe(link, () => {
           const t = translations[currentLang];
           btn.textContent = t.copiedLink;
           btn.classList.add("copied");
@@ -2388,15 +2773,33 @@
             btn.classList.remove("copied");
             btn.textContent = translations[currentLang].copyLink;
           }, 1500);
-        };
+        });
+      });
+    });
 
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(link).then(finishCopy).catch(() => {
-            finishCopy();
-          });
-        } else {
-          finishCopy();
-        }
+    document.querySelectorAll("#gamesSection .report-link-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".game-item");
+        const num = card ? (card.querySelector(".game-num")?.textContent || "") : "";
+        const title = card ? (card.querySelector(".game-title")?.textContent || "") : "";
+        const link = card ? (card.querySelector(".dl-btn")?.getAttribute("href") || "") : "";
+        const reportText = `Broken Link Report: ${num} - ${title} | ${link}`;
+
+        copyTextSafe(reportText, () => {
+          const t = translations[currentLang];
+          btn.textContent = t.reportedLink;
+          btn.classList.add("copied");
+          thanksHeading.textContent = currentLang === "ar" ? "تم تجهيز بلاغ الرابط!" : "Broken Link Report Ready!";
+          thanksCredits.textContent = `${num} - ${title}`;
+          thanksNote.textContent = currentLang === "ar"
+            ? "تم نسخ نص البلاغ تلقائياً، أرسله لنا لتحديث الرابط بسرعة."
+            : "Report details were copied to your clipboard so it can be updated quickly.";
+          thanksModal.classList.add("show");
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = translations[currentLang].reportLink;
+          }, 1800);
+        });
       });
     });
 
@@ -2415,6 +2818,10 @@
 
     document.querySelectorAll("#gamesSection .dl-btn, #emulatorsSection .dl-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const t = translations[currentLang];
+        thanksHeading.textContent = t.thanksHeading;
+        thanksCredits.textContent = t.thanksCredits;
+        thanksNote.textContent = t.thanksNote;
         thanksModal.classList.add("show");
       });
     });
@@ -2475,3 +2882,4 @@
 
 </body>
 </html>
+
